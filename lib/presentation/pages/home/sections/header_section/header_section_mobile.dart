@@ -138,15 +138,20 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             ConstrainedBox(
-                              constraints:
-                                  BoxConstraints(maxWidth: screenWidth),
+                              // Left half only, so the text stays off the photo;
+                              // two lines reserved so typing does not shift the page
+                              constraints: BoxConstraints(
+                                maxWidth: screenWidth * 0.5,
+                                minHeight: headerIntroTextSize * 1.2 * 2,
+                              ),
                               child: AnimatedTextKit(
                                 animatedTexts: [
                                   TypewriterAnimatedText(
-                                    StringConst.INTRO,
+                                    StringConst.INTRO_MOBILE,
                                     speed: Duration(milliseconds: 60),
                                     textStyle: textTheme.headline2?.copyWith(
                                       fontSize: headerIntroTextSize,
+                                      height: 1.2,
                                     ),
                                   ),
                                 ],
@@ -156,8 +161,12 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                               ),
                             ),
                             ConstrainedBox(
-                              constraints:
-                                  BoxConstraints(maxWidth: screenWidth),
+                              // Left half only, so the text stays off the photo;
+                              // two lines reserved so typing does not shift the page
+                              constraints: BoxConstraints(
+                                maxWidth: screenWidth * 0.5,
+                                minHeight: headerIntroTextSize * 1.2 * 2,
+                              ),
                               child: AnimatedTextKit(
                                 animatedTexts: [
                                   TypewriterAnimatedText(
@@ -188,8 +197,12 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                               ),
                             ),
                             SpaceH30(),
-                            Wrap(
-                              // mainAxisSize: MainAxisSize.min,
+                            ConstrainedBox(
+                              constraints:
+                                  BoxConstraints(maxWidth: screenWidth),
+                              child: Wrap(
+                              spacing: 16,
+                              runSpacing: 16,
                               children: [
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +218,6 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                                     ),
                                   ],
                                 ),
-                                SpaceW16(),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -221,6 +233,7 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                                   ],
                                 ),
                               ],
+                              ),
                             ),
                             SpaceH40(),
                             Row(

@@ -169,7 +169,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
 
   Widget _buildImage({required double width, required double height}) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    double fontSize = responsiveSize(context, 60, 72, md: 64);
+    // Scales with the photo so the greeting never reaches the face
+    double fontSize = (width * 0.1).clamp(0.0, 72.0).toDouble();
     TextStyle? titleStyle = textTheme.bodyText1?.merge(
       Styles.customTextStyle3(fontSize: fontSize, height: 1.25),
     );
@@ -219,8 +220,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
           ],
         ),
         Positioned(
-          top: width * 0.2,
-          left: width * 0.2,
+          top: width * 0.02,
+          left: 0,
           child: FadeTransition(
             opacity: _fadeInAnimation,
             child: Column(

@@ -25,6 +25,7 @@ class StringConst {
   //Header Section
   static const String FIRST_NAME = "Hamza";
   static const String INTRO = "Hi! I'm Hamza Munir -";
+  static const String INTRO_MOBILE = "Hi! I'm\nHamza Munir";
   static const String POSITION = "Flutter Developer";
   static const String ABOUT_DEV =
       "Flutter Developer with 3 years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
