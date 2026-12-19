@@ -1,6 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/widgets/buttons/nimbus_button.dart';
 import 'package:nimbus/presentation/widgets/skill_card.dart';
@@ -62,7 +61,7 @@ class BrandSection extends StatelessWidget {
                       return SkillCard(
                         width: assignWidth(context, 0.7),
                         height: heightOfCarouselSm,
-                        iconData: FontAwesomeIcons.twitter,
+                        iconData: AppIcons.twitter,
                         title: "Brand",
                       );
                     },
@@ -83,7 +82,7 @@ class BrandSection extends StatelessWidget {
                       return SkillCard(
                         width: widthOfCarouselMd,
                         height: heightOfCarouselMd,
-                        iconData: FontAwesomeIcons.twitter,
+                        iconData: AppIcons.twitter,
                         title: "Brand",
                       );
                     },
@@ -104,7 +103,7 @@ class BrandSection extends StatelessWidget {
                       return SkillCard(
                         width: 200,
                         height: heightOfCarouselLg,
-                        iconData: FontAwesomeIcons.twitter,
+                        iconData: AppIcons.twitter,
                         title: "Brand",
                       );
                     },

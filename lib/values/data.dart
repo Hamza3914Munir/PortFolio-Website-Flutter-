@@ -4,29 +4,24 @@ class Data {
   static List<SocialButtonData> socialData = [
     SocialButtonData(
       tag: StringConst.GITHUB_URL,
-      iconData: FontAwesomeIcons.github,
+      iconData: AppIcons.github,
       url: StringConst.GITHUB_URL,
     ),
     SocialButtonData(
       tag: StringConst.LINKED_IN_URL,
-      iconData: FontAwesomeIcons.linkedin,
+      iconData: AppIcons.linkedin,
       url: StringConst.LINKED_IN_URL,
     ),
     SocialButtonData(
       tag: StringConst.YOUTUBE_URL,
-      iconData: FontAwesomeIcons.youtube,
+      iconData: AppIcons.youtube,
       url: StringConst.YOUTUBE_URL,
-    ),
-    SocialButtonData(
-      tag: StringConst.TWITTER_URL,
-      iconData: FontAwesomeIcons.twitter,
-      url: StringConst.TWITTER_URL,
     ),
   ];
   static List<SocialButton2Data> socialData2 = [
     SocialButton2Data(
       title: "GitHub",
-      iconData: FontAwesomeIcons.github,
+      iconData: AppIcons.github,
       url: StringConst.GITHUB_URL,
       titleColor: AppColors.blue300,
       buttonColor: AppColors.blue300,
@@ -34,7 +29,7 @@ class Data {
     ),
     SocialButton2Data(
       title: "LinkedIn",
-      iconData: FontAwesomeIcons.linkedin,
+      iconData: AppIcons.linkedin,
       url: StringConst.LINKED_IN_URL,
       titleColor: AppColors.pink300,
       buttonColor: AppColors.pink300,
@@ -42,7 +37,7 @@ class Data {
     ),
     SocialButton2Data(
       title: "YouTube",
-      iconData: FontAwesomeIcons.youtube,
+      iconData: AppIcons.youtube,
       url: StringConst.YOUTUBE_URL,
       titleColor: AppColors.yellow300,
       buttonColor: AppColors.yellow300,
@@ -84,7 +79,7 @@ class Data {
     SkillCardData(
       title: StringConst.SKILLS_2,
       description: StringConst.SKILLS_2_DESC,
-      iconData: FontAwesomeIcons.youtube,
+      iconData: AppIcons.youtube,
     ),
     SkillCardData(
       title: StringConst.SKILLS_3,
@@ -104,7 +99,7 @@ class Data {
   ];
   static List<StatItemData> statItemsData = [
     StatItemData(value: 25, subtitle: StringConst.HAPPY_CLIENTS),
-    StatItemData(value: 2, subtitle: StringConst.YEARS_OF_EXPERIENCE),
+    StatItemData(value: 3, subtitle: StringConst.YEARS_OF_EXPERIENCE),
     StatItemData(value: 30, subtitle: StringConst.INCREDIBLE_PROJECTS),
     StatItemData(value: 5, subtitle: StringConst.AWARD_WINNING),
   ];
@@ -132,7 +127,7 @@ class Data {
     ),
     AwardItemData(
       title: StringConst.AWARDS_3,
-      icon: FontAwesomeIcons.youtube,
+      icon: AppIcons.youtube,
       iconColor: AppColors.red300,
       url: StringConst.YOUTUBE_URL,
     ),
@@ -197,13 +192,77 @@ class Data {
   // Live Projects - Published on Play Store & App Store
   static List<ProjectData> liveProjects = [
     ProjectData(
+      title: StringConst.PORTFOLIO_11_TITLE,
+      category: "VPN | 65K+ downloads",
+      projectCoverUrl: ImagePath.PORTFOLIO_11,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: true,
+      websiteUrl: "https://fast-vpn-50108.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.fast.vpn",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/fast-vpn-proxy-guard/id6791994036",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_12_TITLE,
+      category: "AI Education | 29K+ downloads",
+      projectCoverUrl: ImagePath.PORTFOLIO_12,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: true,
+      websiteUrl: "https://www.studiely.com/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.eduplayce.eduplayce",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/studiely-your-ai-study-buddy/id6758246110",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_13_TITLE,
+      category: "AI for Teachers | 15K+ downloads",
+      projectCoverUrl: ImagePath.PORTFOLIO_13,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: true,
+      websiteUrl: "https://makemylesson.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.makemylesson.make_my_lesson",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/make-my-lesson-one-tap-done/id6762620632",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_14_TITLE,
+      category: "AI Education | New",
+      projectCoverUrl: ImagePath.PORTFOLIO_14,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: true,
+      websiteUrl: "https://worksheeta-e7f0f.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolution.worksheeta.worksheeta_app",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/worksheeta-ai-worksheet-maker/id6824430097",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_16_TITLE,
+      category: "AI Assistant",
+      projectCoverUrl: ImagePath.PORTFOLIO_16,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: true,
+      websiteUrl: "https://zyna-ai.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.zyna.ai.chat.edit.create",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/zyna-ai-chat-edit-create/id6779270527",
+    ),
+    ProjectData(
       title: StringConst.PORTFOLIO_1_TITLE,
       category: "E-Commerce",
       projectCoverUrl: ImagePath.PORTFOLIO_1,
       width: 0.5,
       mobileHeight: 0.3,
       isLive: true,
-      githubUrl: "https://github.com/Hamza3914Munir/PG-Mart-Seller",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.pgmartseller.pgmartseller&pcampaignid=web_share",
       appStoreUrl:
@@ -211,12 +270,11 @@ class Data {
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_2_TITLE,
-      category: "AI/ML",
+      category: "AI Story Generator | 20K+ downloads",
       projectCoverUrl: ImagePath.PORTFOLIO_2,
       width: 0.5,
       mobileHeight: 0.3,
       isLive: true,
-      githubUrl: "https://github.com/Hamza3914Munir/Stora-AI",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=ai.story.generator.imagetostory.textostory&pcampaignid=web_share",
       appStoreUrl:
@@ -230,7 +288,6 @@ class Data {
       width: 0.5,
       mobileHeight: 0.3,
       isLive: true,
-      githubUrl: "https://github.com/Hamza3914Munir/Simple-Habit-Tracker-Pro",
       playStoreUrl: "",
       // App not added yet
       appStoreUrl:
@@ -243,7 +300,6 @@ class Data {
       width: 0.5,
       mobileHeight: 0.3,
       isLive: true,
-      githubUrl: "https://github.com/Hamza3914Munir/PG-Mart-Vendor",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.pgmart.pgmart&pcampaignid=web_share",
       appStoreUrl:
@@ -253,6 +309,15 @@ class Data {
 
   // Offline / Non-Published Projects
   static List<ProjectData> offlineProjects = [
+    ProjectData(
+      title: StringConst.PORTFOLIO_15_TITLE,
+      category: "AI Education | Internal testing",
+      projectCoverUrl: ImagePath.PORTFOLIO_15,
+      width: 0.5,
+      mobileHeight: 0.3,
+      isLive: false,
+      websiteUrl: "https://linguatude.com",
+    ),
     ProjectData(
       title: StringConst.PORTFOLIO_5_TITLE,
       category: "Islamic App",
@@ -300,7 +365,6 @@ class Data {
       width: 0.5,
       mobileHeight: 0.3,
       isLive: false,
-      githubUrl: "https://github.com/Hamza3914Munir/Ventia",
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_10_TITLE,
@@ -390,9 +454,23 @@ class Data {
 
   static List<WorkExperienceData> workExperienceData = [
     WorkExperienceData(
+      company: "Skyen Solutions, Saudi Arabia (Remote)",
+      position: "Mid-level Software Engineer",
+      duration: "Sep 2025 – Present",
+      icon: Icons.work,
+      responsibilities: [
+        "Shipped 5 Flutter apps on Play Store and App Store, end to end through release: Fast Proxy Guard VPN (65K+ downloads), Studiely (29K+), Make My Lesson (15K+), Zyna AI, and Worksheeta.",
+        "Supported the marketing team from the app side with GA4 event tracking and SKAdNetwork (SKAN) setup for iOS ad attribution, and managed store listings on Google Play and the App Store.",
+        "Brought Fast Proxy Guard VPN and Studiely to a 0% user-perceived crash rate on Android (Google Play vitals, Dec 2026) and fixed crash issues in Make My Lesson.",
+        "Cut ANR rates in VPN, Studiely, and Make My Lesson to 0–0.32%, below Google Play's 0.47% limit.",
+        "Monetized apps with 5 AdMob formats plus Google & Apple subscriptions, reaching a 93.9% ad match rate on the VPN app.",
+        "Built AI assistants (Nyla, Ayla, Zyna) and AI speaking and writing scoring for Linguatude, now in internal testing.",
+      ],
+    ),
+    WorkExperienceData(
       company: "IIFA Tech, Lahore",
       position: "Software Engineer",
-      duration: "April 2025 - present",
+      duration: "Apr 2025 – Aug 2025",
       icon: Icons.work,
       responsibilities: [
         "Integrated advanced payment solutions, including crypto wallets, NFT-based transactions, and blockchain-based payment flows across multiple apps.",

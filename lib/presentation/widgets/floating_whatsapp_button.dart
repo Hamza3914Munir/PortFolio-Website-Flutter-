@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:nimbus/values/values.dart';
 
@@ -77,8 +76,8 @@ class FloatingWhatsAppButton extends StatelessWidget {
         child: FloatingActionButton(
           onPressed: _launchWhatsApp,
           backgroundColor: const Color(0xFF25D366), // WhatsApp green color
-          child: const Icon(
-            FontAwesomeIcons.whatsapp,
+          child: Icon(
+            AppIcons.whatsapp,
             color: Colors. white,
             size: 28,
           ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/widgets/spaces.dart';
 import 'package:nimbus/utils/functions.dart';
@@ -20,6 +19,7 @@ class ProjectData {
   final String? githubUrl;
   final String? playStoreUrl;
   final String? appStoreUrl;
+  final String? websiteUrl;
 
   ProjectData({
     required this.projectCoverUrl,
@@ -33,6 +33,7 @@ class ProjectData {
     this.githubUrl,
     this.playStoreUrl,
     this.appStoreUrl,
+    this.websiteUrl,
   });
 }
 
@@ -53,6 +54,7 @@ class ProjectItem extends StatefulWidget {
     this.githubUrl,
     this.playStoreUrl,
     this.appStoreUrl,
+    this.websiteUrl,
   }) : super(key: key);
 
   final String title;
@@ -69,6 +71,7 @@ class ProjectItem extends StatefulWidget {
   final String? githubUrl;
   final String? playStoreUrl;
   final String? appStoreUrl;
+  final String? websiteUrl;
 
   @override
   _ProjectItemState createState() => _ProjectItemState();
@@ -145,11 +148,14 @@ class _ProjectItemState extends State<ProjectItem>
       child: Container(
         child: Stack(
           children: [
+            SizedBox(width: widget.width, height: widget.height),
             Image.asset(
               widget.imageUrl,
               width: widget.width,
-              height: widget.height,
-              fit: BoxFit.fill,
+              height: isMobile
+                  ? widget.height - (widget.bannerHeight ?? 0)
+                  : widget.height,
+              fit: BoxFit.cover,
             ),
             Positioned(
               bottom: 0,
@@ -168,6 +174,7 @@ class _ProjectItemState extends State<ProjectItem>
                     githubUrl: widget.githubUrl,
                     playStoreUrl: widget.playStoreUrl,
                     appStoreUrl: widget.appStoreUrl,
+                    websiteUrl: widget.websiteUrl,
                   )
                 : FadeTransition(
                     opacity: _fadeInAnimation,
@@ -187,6 +194,7 @@ class _ProjectItemState extends State<ProjectItem>
                         githubUrl: widget.githubUrl,
                         playStoreUrl: widget.playStoreUrl,
                         appStoreUrl: widget.appStoreUrl,
+                        websiteUrl: widget.websiteUrl,
                       ),
                     ),
                   ),
@@ -230,6 +238,7 @@ class ProjectCover extends StatelessWidget {
     this.githubUrl,
     this.playStoreUrl,
     this.appStoreUrl,
+    this.websiteUrl,
   }) : super(key: key);
 
   final String title;
@@ -248,6 +257,7 @@ class ProjectCover extends StatelessWidget {
   final String? githubUrl;
   final String? playStoreUrl;
   final String? appStoreUrl;
+  final String? websiteUrl;
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -296,7 +306,8 @@ class ProjectCover extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    if ((githubUrl != null && githubUrl!.isNotEmpty) || 
+                    if ((websiteUrl != null && websiteUrl!.isNotEmpty) ||
+                        (githubUrl != null && githubUrl!.isNotEmpty) ||
                         (playStoreUrl != null && playStoreUrl!.isNotEmpty) ||
                         (appStoreUrl != null && appStoreUrl!.isNotEmpty)) ...[
                       SpaceW8(),
@@ -315,11 +326,21 @@ class ProjectCover extends StatelessWidget {
   Widget _buildIconLinks(BuildContext context) {
     List<Widget> icons = [];
     
+    // Smart link or website
+    if (websiteUrl != null && websiteUrl!.isNotEmpty) {
+      icons.add(_buildIconButton(
+        context,
+        AppIcons.globe,
+        websiteUrl!,
+        'Website',
+      ));
+    }
+
     // Always show GitHub if available
     if (githubUrl != null && githubUrl!.isNotEmpty) {
       icons.add(_buildIconButton(
         context,
-        FontAwesomeIcons.github,
+        AppIcons.github,
         githubUrl!,
         'GitHub',
       ));
@@ -330,7 +351,7 @@ class ProjectCover extends StatelessWidget {
       if (playStoreUrl != null && playStoreUrl!.isNotEmpty) {
         icons.add(_buildIconButton(
           context,
-          FontAwesomeIcons.googlePlay,
+          AppIcons.googlePlay,
           playStoreUrl!,
           'Play Store',
         ));
@@ -339,7 +360,7 @@ class ProjectCover extends StatelessWidget {
       if (appStoreUrl != null && appStoreUrl!.isNotEmpty) {
         icons.add(_buildIconButton(
           context,
-          FontAwesomeIcons.appStore,
+          AppIcons.appStore,
           appStoreUrl!,
           'App Store',
         ));

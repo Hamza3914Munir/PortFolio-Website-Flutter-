@@ -1,6 +1,5 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/widgets/buttons/nimbus_button.dart';
 import 'package:nimbus/presentation/widgets/buttons/nimbus_button_link.dart';
@@ -19,12 +18,12 @@ List<FooterItem> footerItems = [
   FooterItem(
     title: StringConst.MAIL_ME + ":",
     subtitle: StringConst.DEV_EMAIL_2,
-    iconData: FontAwesomeIcons.paperPlane,
+    iconData: AppIcons.paperPlane,
   ),
   FooterItem(
     title: StringConst.FOLLOW_ME_2 + ":",
     subtitle: StringConst.BEHANCE_ID,
-    iconData: FontAwesomeIcons.behance,
+    iconData: AppIcons.github,
   ),
 ];
 
@@ -116,7 +115,7 @@ class _FooterSectionState extends State<FooterSection> {
             children: [
               SpaceW4(),
               Icon(
-                FontAwesomeIcons.solidHeart,
+                AppIcons.solidHeart,
                 color: AppColors.red,
                 size: Sizes.ICON_SIZE_12,
               ),

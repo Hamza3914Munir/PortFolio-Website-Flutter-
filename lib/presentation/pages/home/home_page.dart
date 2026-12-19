@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/pages/home/sections/about_me_section.dart';
 import 'package:nimbus/presentation/pages/home/sections/awards_section.dart';
@@ -100,7 +99,7 @@ class _HomePageState extends State<HomePage>
                 scrollToSection(navItems[0].key.currentContext!);
               },
               child: Icon(
-                FontAwesomeIcons.arrowUp,
+                AppIcons.arrowUp,
                 size: Sizes.ICON_SIZE_18,
                 color: AppColors.white,
               ),

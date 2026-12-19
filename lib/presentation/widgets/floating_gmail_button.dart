@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:nimbus/values/values.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class FloatingGmailButton extends StatelessWidget {
@@ -71,8 +71,8 @@ class FloatingGmailButton extends StatelessWidget {
         child: FloatingActionButton(
           onPressed: _launchGmail,
           backgroundColor: const Color(0xFFEA4335), // Gmail red color
-          child: const Icon(
-            FontAwesomeIcons. envelope,
+          child: Icon(
+            AppIcons.envelope,
             color: Colors. white,
             size: 28,
           ),

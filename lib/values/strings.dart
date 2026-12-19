@@ -17,24 +17,20 @@ class StringConst {
   static const String CONTACT = "Contacts";
 
   static const String CONTACT_ME = "Contact Me";
-  static const String DEV_EMAIL = "hamzamuni3914@gmail.com";
-  static const String EMAIL_URL = "mailto:hamzamuni3914@gmail.com?subject=&body=";
-  static const String GMAIL_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=hamzamuni3914@gmail.com";
-  static const String MAILTO_SCHEME = "mailto:hamzamuni3914@gmail.com";
+  static const String DEV_EMAIL = "hamzamunir3914@gmail.com";
+  static const String EMAIL_URL = "mailto:hamzamunir3914@gmail.com?subject=&body=";
+  static const String GMAIL_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=hamzamunir3914@gmail.com";
+  static const String MAILTO_SCHEME = "mailto:hamzamunir3914@gmail.com";
 
   //Header Section
   static const String FIRST_NAME = "Hamza";
   static const String INTRO = "Hi! I'm Hamza Munir -";
   static const String POSITION = "Flutter Developer";
   static const String ABOUT_DEV =
-      "Flutter Developer with 2+ years of experience building production-level cross-platform apps with a focus on clean architecture, scalable state management, testing, and smooth real-time integrations (AI, IoT, and e-commerce). Published multiple apps on both Play Store & App Store.";
-  static const String ABOUT_ME_1 =
-      "Flutter Developer with 2+ years of experience building production-level";
-  static const String ABOUT_ME_2 =
-      "cross-platform apps with a focus on clean architecture, scalable state management, and smooth real-time integrations.";
+      "Flutter Developer with 3 years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
   static const String DOWNLOAD_CV = "Download CV";
   static const String EMAIL = "Email";
-  static const String DEV_EMAIL_2 = "hamzamuni3914@gmail.com";
+  static const String DEV_EMAIL_2 = "hamzamunir3914@gmail.com";
   static const String BEHANCE = "GitHub";
   static const String BEHANCE_ID = "github.com/Hamza3914Munir";
   static const String HIRE_ME_NOW = "Hire Me Now";
@@ -57,17 +53,7 @@ class StringConst {
   static const String THERE = "There!";
   static const String ABOUT_ME = "about me";
   static const String ABOUT_ME_DESC =
-      "Flutter Developer with 2+ years of experience building production-level cross-platform apps with a focus on clean architecture, scalable state management, testing, and smooth real-time integrations (AI, IoT, and e-commerce). Published multiple apps on both Play Store & App Store and continuously explore modern development practices and technologies.";
-  static const String ABOUT_ME_DESC_1 =
-      "Flutter Developer with 2+ years of experience building production-level";
-  static const String ABOUT_ME_DESC_2 =
-      "cross-platform apps with a focus on clean architecture, scalable state";
-  static const String ABOUT_ME_DESC_3 =
-      "management, testing, and smooth real-time integrations (AI, IoT, and";
-  static const String ABOUT_ME_DESC_4 =
-      "e-commerce). Published multiple apps on both Play Store & App Store";
-  static const String ABOUT_ME_DESC_5 =
-      "and continuously explore modern development practices and technologies.";
+      "Flutter Developer with 3 years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
   static const String CREATIVE_DESIGN = "Need Creative Design?";
   static const String HELP = "I can Help You!";
   static const String FOLLOW_ME_1 = "You can also follow me here:";
@@ -105,7 +91,7 @@ class StringConst {
   static const String TOOLS_10_PROFICIENCY = "90%";
   static const String SKILLS_1 = "Mobile Development";
   static const String SKILLS_1_DESC =
-      "Expert in Flutter cross-platform development with BLoC, Provider, GetX, and Riverpod. Published multiple apps on Play Store & App Store.";
+      "Expert in Flutter cross-platform development with BLoC, Provider, GetX, and Riverpod. Published apps with AdMob and in-app subscriptions, GA4 event tracking, SKAdNetwork (SKAN) setup, and store listings on Play Store & App Store.";
   static const String SKILLS_2 = "Teaching & Content Creation";
   static const String SKILLS_2_DESC =
       "Created comprehensive YouTube playlists on Dart, Flutter, and AI with Flutter. Passionate about sharing knowledge and helping developers grow.";
@@ -120,7 +106,7 @@ class StringConst {
   static const String HAPPY_CLIENTS = "Clients Worldwide";
   static const String HAPPY_CLIENTS_NUM = "25";
   static const String YEARS_OF_EXPERIENCE = "Years of Experience";
-  static const String YEARS_OF_EXPERIENCE_NUM = "2+";
+  static const String YEARS_OF_EXPERIENCE_NUM = "3+";
   static const String INCREDIBLE_PROJECTS = "Projects Completed";
   static const String INCREDIBLE_PROJECTS_NUM = "30+";
   static const String AWARD_WINNING = "Certificates";
@@ -130,7 +116,7 @@ class StringConst {
   static const String MEET_MY_PROJECTS = "Meet My Projects";
   static const String MY_WORKS = "my works";
   static const String PROJECTS_DESC =
-      "Here are some of my key projects showcasing my expertise in Flutter development, AI integration, IoT solutions, and e-commerce applications. Each project demonstrates clean architecture, scalable state management, and real-time integrations.";
+      "Here are some of my key projects across AI, education, VPN, e-commerce, and IoT, with 130K+ combined downloads. Each project demonstrates clean architecture, scalable state management, and real-time integrations.";
   static const String ALL_PROJECTS = "All Projects";
   static const String ALL = "All";
   static const String BRANDING = "E-Commerce";
@@ -151,6 +137,12 @@ class StringConst {
   static const String PORTFOLIO_8_TITLE = "Duesify Banking App";
   static const String PORTFOLIO_9_TITLE = "Ventia";
   static const String PORTFOLIO_10_TITLE = "BloodBridge AI";
+  static const String PORTFOLIO_11_TITLE = "Fast Proxy Guard VPN";
+  static const String PORTFOLIO_12_TITLE = "Studiely: Your Daily Study App";
+  static const String PORTFOLIO_13_TITLE = "Make My Lesson";
+  static const String PORTFOLIO_14_TITLE = "Worksheeta: AI Worksheet Maker";
+  static const String PORTFOLIO_15_TITLE = "Linguatude: AI PTE & IELTS Prep";
+  static const String PORTFOLIO_16_TITLE = "Zyna AI: Chat, Edit, Create";
 
   //Certificates & Achievements Section
   static const String MY = "My";
@@ -194,7 +186,7 @@ class StringConst {
   static const String MAIL_ME = "Mail Me";
   static const String FOLLOW_ME_2 = "Follow Me";
   static const String FOLLOW_ME_2_URL = "github.com/Hamza3914Munir";
-  static const String RIGHTS_RESERVED = "© 2025 All rights reserved";
+  static const String RIGHTS_RESERVED = "© 2026 All rights reserved";
   static const String BUILT_BY = "Built with Flutter by";
   static const String DAVID_COBBINA = "Hamza Munir";
   static const String DESIGNED_BY = "Designed by Hamza Munir";
@@ -215,7 +207,7 @@ class StringConst {
       "https://www.behance.net/gallery/95351691/Resume-Design-03";
   
   // New URLs for Hamza's portfolio
-  static const String DOWNLOAD_CV_URL = "https://drive.google.com/file/d/1hTmkV_z6x9vlzSPijf2kq51VerjiVMV7/view?usp=sharing";
+  static const String DOWNLOAD_CV_URL = "https://portfolip-website.web.app/HAMZA_MUNIR_CV.pdf";
   static const String HIRE_ME_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdsS96sTXWdTqV-PF3-KP5z8ipOkAR3IQX97CegQT1mlF_jbQ/viewform?usp=dialog";
   static const String WHATSAPP_NUMBER = "+923051882278";
   static const String WHATSAPP_MESSAGE = "Hi Hamza, I would like to discuss a project with you.";

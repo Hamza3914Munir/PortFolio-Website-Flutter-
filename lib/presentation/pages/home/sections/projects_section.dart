@@ -137,7 +137,10 @@ class _ProjectsSectionState extends State<ProjectsSection>
 
   Widget _buildLiveProjectsSection({required bool isMobile}) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: getSidePadding(context)),
+      // On mobile the parent already applies the side padding
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 0 : getSidePadding(context),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -159,7 +162,11 @@ class _ProjectsSectionState extends State<ProjectsSection>
           Wrap(
             spacing: isMobile ? 16.0 : assignWidth(context, 0.025),
             runSpacing: isMobile ? assignHeight(context, 0.05) : assignWidth(context, 0.025),
-            children: _buildProjects(Data.liveProjects, isMobile: isMobile),
+            children: _buildProjects(
+              Data.liveProjects,
+              isMobile: isMobile,
+              itemsPerRow: 3,
+            ),
           ),
         ],
       ),
@@ -168,7 +175,10 @@ class _ProjectsSectionState extends State<ProjectsSection>
 
   Widget _buildOfflineProjectsSection({required bool isMobile}) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: getSidePadding(context)),
+      // On mobile the parent already applies the side padding
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 0 : getSidePadding(context),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -207,14 +217,15 @@ class _ProjectsSectionState extends State<ProjectsSection>
     bool isMobile = false,
     int itemsPerRow = 2, // default: 2 items per row for web (live projects)
   }) {
+    const double bannerHeight = 100;
     List<Widget> items = [];
     double screenWidth = widthOfScreen(context) - (getSidePadding(context) * 2);
     
     for (int index = 0; index < data.length; index++) {
       double projectWidth;
       if (isMobile) {
-        // Mobile: use mobileWidth (typically 1.0 for full width)
-        projectWidth = assignWidth(context, data[index].mobileWidth);
+        // Mobile: full width of the padded content area
+        projectWidth = screenWidth * data[index].mobileWidth;
       } else {
         // Desktop/Web: calculate width based on desired items per row
         // Account for spacing between projects - use same spacing as Wrap widget
@@ -230,12 +241,9 @@ class _ProjectsSectionState extends State<ProjectsSection>
           scale: _projectScaleAnimation,
           child: ProjectItem(
             width: projectWidth,
-            height: isMobile
-                ? assignHeight(context, data[index].mobileHeight)
-                : assignHeight(context, data[index].height),
-            bannerHeight: isMobile
-                ? assignHeight(context, data[index].mobileHeight) / 2
-                : assignHeight(context, data[index].height) / 3,
+            // 16:9 covers; on mobile the details bar sits below the cover
+            height: projectWidth * 9 / 16 + (isMobile ? bannerHeight : 0),
+            bannerHeight: bannerHeight,
             title: data[index].title,
             subtitle: data[index].category,
             imageUrl: data[index].projectCoverUrl,
@@ -243,6 +251,7 @@ class _ProjectsSectionState extends State<ProjectsSection>
             githubUrl: data[index].githubUrl,
             playStoreUrl: data[index].playStoreUrl,
             appStoreUrl: data[index].appStoreUrl,
+            websiteUrl: data[index].websiteUrl,
           ),
         ),
       );

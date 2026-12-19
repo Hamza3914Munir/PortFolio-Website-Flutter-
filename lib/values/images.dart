@@ -43,4 +43,10 @@ class ImagePath {
   static const String PORTFOLIO_8 = "$imageDir/portfolio_08.jpg";
   static const String PORTFOLIO_9 = "$imageDir/portfolio_09.jpg";
   static const String PORTFOLIO_10 = "$imageDir/portfolio_10.jpg";
+  static const String PORTFOLIO_11 = "$imageDir/portfolio_vpn.jpg";
+  static const String PORTFOLIO_12 = "$imageDir/portfolio_studiely.jpg";
+  static const String PORTFOLIO_13 = "$imageDir/portfolio_makemylesson.jpg";
+  static const String PORTFOLIO_14 = "$imageDir/portfolio_worksheeta.jpg";
+  static const String PORTFOLIO_15 = "$imageDir/portfolio_linguatude.jpg";
+  static const String PORTFOLIO_16 = "$imageDir/portfolio_zyna.jpg";
 }
