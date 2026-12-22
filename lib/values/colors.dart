@@ -1,6 +1,25 @@
 part of 'values.dart';
 
 class AppColors {
+  // Brand palette, matched to the CV (darkblue #0056B3, accentblue #004085,
+  // lightblue #E7F0FF). Used by the redesigned site.
+  static const Color brand = Color(0xFF0056B3);
+  static const Color brandDark = Color(0xFF004085);
+  static const Color brandBright = Color(0xFF1E78E6);
+  static const Color brandSoft = Color(0xFFE7F0FF);
+  static const Color ink = Color(0xFF0B1B33);
+  static const Color body = Color(0xFF475569);
+  static const Color muted = Color(0xFF64748B);
+  static const Color border = Color(0xFFE3E8F0);
+  static const Color surface = Color(0xFFF7F9FC);
+  static const Color success = Color(0xFF15803D);
+  static const Color successSoft = Color(0xFFE8F7EE);
+  static const Color warning = Color(0xFFB45309);
+  static const Color warningSoft = Color(0xFFFFF4E5);
+  static const Color whatsapp = Color(0xFF25D366);
+  static const Color linkedin = Color(0xFF0A66C2);
+
+  // Original template colours (still used by older widgets).
   static const Color primaryColor = Color(0xFFF6C350);
   //Shades of primary color
   static const Color primary200 = Color(0xFFF3B03D);

@@ -21,6 +21,50 @@ part 'decoration.dart';
 part 'shadows.dart';
 part 'radius.dart';
 part 'text_theme_legacy.dart';
+part 'design.dart';
+
+/// A link shown as an icon (LinkedIn, GitHub, YouTube).
+class SocialLink {
+  final String label;
+  final IconData icon;
+  final String url;
+
+  const SocialLink(this.label, this.icon, this.url);
+}
+
+/// A "What I do" card in the About section.
+class ServiceData {
+  final IconData icon;
+  final String title;
+  final String description;
+
+  const ServiceData({
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+}
+
+/// A group of skills shown as chips.
+class SkillGroupData {
+  final IconData icon;
+  final String title;
+  final List<String> skills;
+
+  const SkillGroupData({
+    required this.icon,
+    required this.title,
+    required this.skills,
+  });
+}
+
+/// A short fact with an icon (About section).
+class FactData {
+  final IconData icon;
+  final String text;
+
+  const FactData(this.icon, this.text);
+}
 
 
 class WorkExperienceData {

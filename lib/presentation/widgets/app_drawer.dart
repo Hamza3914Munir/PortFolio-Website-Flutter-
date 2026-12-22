@@ -1,191 +1,165 @@
-import 'package:auto_route/auto_route.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:nimbus/presentation/layout/adaptive.dart';
-import 'package:nimbus/presentation/widgets/spaces.dart';
+import 'package:nimbus/presentation/pages/home/sections/nav_section/site_nav_bar.dart';
+import 'package:nimbus/presentation/widgets/ui/ui_kit.dart';
 import 'package:nimbus/utils/functions.dart';
 import 'package:nimbus/values/values.dart';
 
-import 'nav_item.dart';
-
-const kSpacing20 = Sizes.SIZE_20;
-
-class AppDrawer extends StatefulWidget {
-  final Color color;
-  final double? width;
-  final List<NavItemData> menuList;
-  final GestureTapCallback? onClose;
-
-  AppDrawer({
-    this.color = AppColors.black200,
-    this.width,
-    required this.menuList,
-    this.onClose,
+/// Slide-in menu for phones and tablets.
+class AppDrawer extends StatelessWidget {
+  const AppDrawer({
+    super.key,
+    required this.links,
+    required this.activeIndex,
+    required this.onLinkTap,
+    required this.onLogoTap,
+    required this.onHireMe,
   });
 
-  @override
-  _AppDrawerState createState() => _AppDrawerState();
-}
+  final List<NavLink> links;
+  final int activeIndex;
+  final ValueChanged<int> onLinkTap;
+  final VoidCallback onLogoTap;
+  final VoidCallback onHireMe;
 
-class _AppDrawerState extends State<AppDrawer> {
   @override
   Widget build(BuildContext context) {
-    double defaultWidthOfDrawer = responsiveSize(
-      context,
-      assignWidth(context, 0.85),
-      assignWidth(context, 0.60),
-      md: assignWidth(context, 0.60),
-    );
-    return Container(
-      width: widget.width ?? defaultWidthOfDrawer,
-      child: Drawer(
-        child: Container(
-          color: widget.color,
-          padding: const EdgeInsets.symmetric(
-            horizontal: Sizes.PADDING_24,
-            vertical: Sizes.PADDING_24,
-          ),
+    void closeThen(VoidCallback action) {
+      Navigator.of(context).pop();
+      action();
+    }
+
+    return Drawer(
+      width: math.min(340, context.screenWidth * 0.86),
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.horizontal(left: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 16, 16, 22),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  InkWell(
-                    onTap: () {},
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryColor,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        'HM',
-                        style: Theme.of(context).textTheme.headline6?.copyWith(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: BrandLogo(onTap: () => closeThen(onLogoTap)),
                     ),
                   ),
-                  Spacer(),
-                  InkWell(
-                    onTap: widget.onClose ?? () => _closeDrawer(),
-                    child: Icon(
-                      Icons.close,
-                      size: Sizes.ICON_SIZE_30,
-                      color: AppColors.white,
-                    ),
+                  IconButton(
+                    tooltip: 'Close menu',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded, color: AppColors.ink),
                   ),
                 ],
               ),
-              Spacer(flex: 2),
-              ..._buildMenuList(
-                context: context,
-                menuList: widget.menuList,
+              const SizedBox(height: 24),
+              Expanded(
+                child: ListView(
+                  children: [
+                    for (var i = 0; i < links.length; i++)
+                      _DrawerLink(
+                        label: links[i].label,
+                        active: i == activeIndex,
+                        onTap: () => closeThen(() => onLinkTap(i)),
+                      ),
+                  ],
+                ),
               ),
-              Spacer(flex: 6),
-              _buildFooterText(),
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppButton(
+                      label: 'Hire Me',
+                      expand: true,
+                      onPressed: () => closeThen(onHireMe),
+                    ),
+                    const SizedBox(height: 10),
+                    AppButton(
+                      label: 'Download CV',
+                      icon: Icons.download_rounded,
+                      kind: ButtonKind.secondary,
+                      expand: true,
+                      onPressed: () =>
+                          openUrlLink(StringConst.DOWNLOAD_CV_URL),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (final social in Data.socialLinks) ...[
+                          IconCircleButton(
+                            icon: social.icon,
+                            tooltip: social.label,
+                            onPressed: () => openUrlLink(social.url),
+                          ),
+                          if (social != Data.socialLinks.last)
+                            const SizedBox(width: 10),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  List<Widget> _buildMenuList({
-    required BuildContext context,
-    required List<NavItemData> menuList,
-  }) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    List<Widget> menuItems = [];
-    for (var i = 0; i < menuList.length; i++) {
-      menuItems.add(
-        NavItem(
-          onTap: () => _onTapNavItem(
-            context: menuList[i].key,
-            navItemName: menuList[i].name,
-          ),
-          title: menuList[i].name,
-          isMobile: true,
-          isSelected: menuList[i].isSelected,
-          titleStyle: textTheme.bodyText1?.copyWith(
-            color:
-                menuList[i].isSelected ? AppColors.primary200 : AppColors.white,
-            fontSize: Sizes.TEXT_SIZE_16,
-            fontWeight:
-                menuList[i].isSelected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      );
-      menuItems.add(Spacer());
-    }
-    return menuItems;
-  }
+class _DrawerLink extends StatelessWidget {
+  const _DrawerLink({
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
 
-  _onTapNavItem({
-    required GlobalKey context,
-    required String navItemName,
-  }) {
-    for (int index = 0; index < widget.menuList.length; index++) {
-      if (navItemName == widget.menuList[index].name) {
-        scrollToSection(context.currentContext!);
-        setState(() {
-          widget.menuList[index].isSelected = true;
-        });
-        _closeDrawer();
-      } else {
-        widget.menuList[index].isSelected = false;
-      }
-    }
-  }
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
 
-  _closeDrawer() {
-    context.router.pop();
-  }
-
-  Widget _buildFooterText() {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    TextStyle? footerTextStyle = textTheme.caption?.copyWith(
-      color: AppColors.primaryText2,
-      fontWeight: FontWeight.bold,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Center(
-          child: SelectableText.rich(
-            TextSpan(
-              text: StringConst.RIGHTS_RESERVED + " ",
-              style: footerTextStyle,
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4, right: 6),
+      child: Material(
+        color: active ? AppColors.brandSoft : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            child: Row(
               children: [
-                TextSpan(text: StringConst.DESIGNED_BY + " "),
-              ],
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            RichText(
-              text: TextSpan(
-                text: StringConst.BUILT_BY + " ",
-                style: footerTextStyle,
-                children: [
-                  TextSpan(
-                    text: StringConst.DAVID_COBBINA + ". ",
-                    style: footerTextStyle?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.white,
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AppText.label(
+                      size: 16.5,
+                      color: active ? AppColors.brand : AppColors.ink,
                     ),
                   ),
-                ],
-              ),
+                ),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 18,
+                  color: active ? AppColors.brand : AppColors.muted,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-        SpaceH4(),
-      ],
+      ),
     );
   }
 }

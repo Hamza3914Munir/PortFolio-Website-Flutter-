@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/widgets/spaces.dart';
-import 'package:nimbus/utils/functions.dart';
 import 'package:nimbus/values/values.dart';
 import 'package:url_launcher/link.dart';
-
-import 'animated_indicator.dart';
 
 class ProjectData {
   final String projectCoverUrl;
@@ -21,11 +18,26 @@ class ProjectData {
   final String? appStoreUrl;
   final String? websiteUrl;
 
+  /// Short description shown on the project card.
+  final String? description;
+
+  /// Download or user count badge, e.g. "65K+ downloads".
+  final String? downloads;
+
+  /// Status badge, e.g. "In internal testing".
+  final String? status;
+
+  /// Label for [websiteUrl], e.g. "Website" or "Web app".
+  final String websiteLabel;
+
+  /// Smart link that opens the right app store for the visitor's device.
+  final String? smartLinkUrl;
+
   ProjectData({
     required this.projectCoverUrl,
     required this.title,
     required this.category,
-    required this.width,
+    this.width = 0.5,
     this.mobileHeight = 0.5,
     this.mobileWidth = 1.0,
     this.height = 0.4,
@@ -34,6 +46,11 @@ class ProjectData {
     this.playStoreUrl,
     this.appStoreUrl,
     this.websiteUrl,
+    this.description,
+    this.downloads,
+    this.status,
+    this.websiteLabel = "Website",
+    this.smartLinkUrl,
   });
 }
 

@@ -3,10 +3,10 @@
     "short_name": "Hamza Munir",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Portfolio of Hamza Munir, Flutter Developer",
-    "orientation": "portrait-primary",
+    "background_color": "#FFFFFF",
+    "theme_color": "#0056B3",
+    "description": "Portfolio of Hamza Munir, Flutter developer: 8 published apps, 130K+ downloads.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

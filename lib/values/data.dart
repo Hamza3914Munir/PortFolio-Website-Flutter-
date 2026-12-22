@@ -97,11 +97,130 @@ class Data {
       iconData: Icons.pages_outlined,
     ), //not being used
   ];
+  // Key numbers under the hero. Downloads match the CV; the user confirmed
+  // 25+ clients and 30+ projects (2026-12-20). "8 apps" is in the hero.
   static List<StatItemData> statItemsData = [
-    StatItemData(value: 25, subtitle: StringConst.HAPPY_CLIENTS),
-    StatItemData(value: 3, subtitle: StringConst.YEARS_OF_EXPERIENCE),
-    StatItemData(value: 30, subtitle: StringConst.INCREDIBLE_PROJECTS),
-    StatItemData(value: 5, subtitle: StringConst.AWARD_WINNING),
+    StatItemData(value: 2.5, decimals: 1, subtitle: "Years of experience"),
+    StatItemData(value: 130, suffix: "K+", subtitle: "Combined downloads"),
+    StatItemData(value: 25, subtitle: "Clients worldwide"),
+    StatItemData(value: 30, subtitle: "Projects completed"),
+  ];
+
+  static const List<SocialLink> socialLinks = [
+    SocialLink("LinkedIn", AppIcons.linkedin, StringConst.LINKED_IN_URL),
+    SocialLink("GitHub", AppIcons.github, StringConst.GITHUB_URL),
+    SocialLink("YouTube", AppIcons.youtube, StringConst.YOUTUBE_URL),
+  ];
+
+  static const List<FactData> aboutFacts = [
+    FactData(Icons.work_outline_rounded,
+        "Mid-level Software Engineer at Skyen Solutions"),
+    FactData(Icons.location_on_outlined, "Lahore, Pakistan · working remotely"),
+    FactData(Icons.school_outlined,
+        "BS Computer Science, UMT Lahore (2021–2025)"),
+    FactData(Icons.smart_display_outlined,
+        "Teaching Flutter & AI on YouTube (@aiwithflutter)"),
+  ];
+
+  // "What I do" cards (About section).
+  static const List<ServiceData> services = [
+    ServiceData(
+      icon: Icons.phone_iphone_rounded,
+      title: "Cross-platform apps",
+      description:
+          "Flutter apps for Android and iOS, from architecture and UI to Google Play and App Store release.",
+    ),
+    ServiceData(
+      icon: Icons.auto_awesome_rounded,
+      title: "AI-powered features",
+      description:
+          "AI study and teaching assistants, chat, image editing, and speaking and writing feedback with GPT-4o and Deepgram.",
+    ),
+    ServiceData(
+      icon: Icons.speed_rounded,
+      title: "Stability & performance",
+      description:
+          "Crash and ANR fixes with Dart isolates, memory-leak fixes, error handling, and lazy-loaded ads.",
+    ),
+    ServiceData(
+      icon: Icons.trending_up_rounded,
+      title: "Monetization & analytics",
+      description:
+          "AdMob (5 ad formats), Google & Apple subscriptions, GA4 event tracking, and SKAdNetwork for iOS.",
+    ),
+    ServiceData(
+      icon: Icons.cloud_outlined,
+      title: "Backend & APIs",
+      description:
+          "Firebase, Supabase, and Django REST Framework, plus REST, GraphQL, WebSockets, and payments.",
+    ),
+    ServiceData(
+      icon: Icons.school_outlined,
+      title: "Teaching & research",
+      description:
+          "Dart, Flutter, and AI tutorials on YouTube, and co-author of the pakPOL research paper.",
+    ),
+  ];
+
+  // Tech stack (Skills section). Same content as the CV's skills list.
+  static const List<SkillGroupData> skillGroups = [
+    SkillGroupData(
+      icon: Icons.phone_android_rounded,
+      title: "Mobile",
+      skills: [
+        "Flutter", "Dart", "BLoC", "Riverpod", "GetX", "Provider",
+        "Clean Architecture", "MVVM", "Navigation 2.0", "Responsive UI",
+        "Localization", "Google Maps",
+      ],
+    ),
+    SkillGroupData(
+      icon: Icons.cloud_outlined,
+      title: "Backend & APIs",
+      skills: [
+        "Firebase Auth", "Firestore", "Cloud Functions", "Remote Config",
+        "Supabase", "Django", "Django REST Framework", "REST APIs", "GraphQL",
+        "WebSockets",
+      ],
+    ),
+    SkillGroupData(
+      icon: Icons.auto_awesome_rounded,
+      title: "AI integration",
+      skills: [
+        "OpenAI GPT-4o", "Deepgram speech-to-text", "AI assistants",
+        "AI chat", "AI image editing", "AI speaking & writing scoring",
+      ],
+    ),
+    SkillGroupData(
+      icon: Icons.trending_up_rounded,
+      title: "Monetization & growth",
+      skills: [
+        "Google AdMob", "Facebook Audience Network",
+        "In-app purchases & subscriptions", "Stripe", "PayPal",
+        "GA4 events", "SKAdNetwork (SKAN)", "Store listings",
+      ],
+    ),
+    SkillGroupData(
+      icon: Icons.storage_rounded,
+      title: "Data & storage",
+      skills: [
+        "Hive", "SQLite / Sqflite", "SharedPreferences", "MySQL",
+        "PostgreSQL",
+      ],
+    ),
+    SkillGroupData(
+      icon: Icons.verified_outlined,
+      title: "Quality & release",
+      skills: [
+        "Unit, widget & integration tests", "Crashlytics", "Android Vitals",
+        "Flutter DevTools", "Git", "GitHub Actions", "GitLab CI", "Codemagic",
+        "Fastlane", "Docker",
+      ],
+    ),
+  ];
+
+  static const List<String> languages = [
+    "Dart", "Kotlin", "Swift (iOS basics)", "Java", "C++", "Python",
+    "JavaScript",
   ];
 
   // static List<ProjectCategoryData> projectCategories = [
@@ -189,16 +308,18 @@ class Data {
     ),
   ];
 
-  // Live Projects - Published on Play Store & App Store
+  // Live apps on Google Play and the App Store, biggest first.
+  // Download numbers and descriptions match the CV.
   static List<ProjectData> liveProjects = [
     ProjectData(
       title: StringConst.PORTFOLIO_11_TITLE,
-      category: "VPN | 65K+ downloads",
+      category: "VPN & privacy",
       projectCoverUrl: ImagePath.PORTFOLIO_11,
-      width: 0.5,
-      mobileHeight: 0.3,
       isLive: true,
-      websiteUrl: "https://fast-vpn-50108.web.app/smartlink",
+      downloads: "65K+ downloads",
+      description:
+          "One-tap WireGuard VPN with global servers, smart connect, speed test, and IP protection. 40K+ downloads on iOS and 25K+ on Android.",
+      smartLinkUrl: "https://fast-vpn-50108.web.app/smartlink",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.skyensolutions.fast.vpn",
       appStoreUrl:
@@ -206,174 +327,172 @@ class Data {
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_12_TITLE,
-      category: "AI Education | 29K+ downloads",
+      category: "AI education",
       projectCoverUrl: ImagePath.PORTFOLIO_12,
-      width: 0.5,
-      mobileHeight: 0.3,
       isLive: true,
-      websiteUrl: "https://www.studiely.com/smartlink",
+      downloads: "29K+ downloads",
+      description:
+          "AI study app for O-Level and exam-board prep with generated notes, MCQs, quizzes, flashcards, and mock exams, guided by the AI assistant Nyla.",
+      websiteUrl: "https://www.studiely.com",
+      smartLinkUrl: "https://www.studiely.com/smartlink",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.skyensolutions.eduplayce.eduplayce",
       appStoreUrl:
           "https://apps.apple.com/us/app/studiely-your-ai-study-buddy/id6758246110",
     ),
     ProjectData(
-      title: StringConst.PORTFOLIO_13_TITLE,
-      category: "AI for Teachers | 15K+ downloads",
-      projectCoverUrl: ImagePath.PORTFOLIO_13,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: true,
-      websiteUrl: "https://makemylesson.app/smartlink",
-      playStoreUrl:
-          "https://play.google.com/store/apps/details?id=com.skyensolutions.makemylesson.make_my_lesson",
-      appStoreUrl:
-          "https://apps.apple.com/us/app/make-my-lesson-one-tap-done/id6762620632",
-    ),
-    ProjectData(
-      title: StringConst.PORTFOLIO_14_TITLE,
-      category: "AI Education | New",
-      projectCoverUrl: ImagePath.PORTFOLIO_14,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: true,
-      websiteUrl: "https://worksheeta-e7f0f.web.app/smartlink",
-      playStoreUrl:
-          "https://play.google.com/store/apps/details?id=com.skyensolution.worksheeta.worksheeta_app",
-      appStoreUrl:
-          "https://apps.apple.com/us/app/worksheeta-ai-worksheet-maker/id6824430097",
-    ),
-    ProjectData(
-      title: StringConst.PORTFOLIO_16_TITLE,
-      category: "AI Assistant",
-      projectCoverUrl: ImagePath.PORTFOLIO_16,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: true,
-      websiteUrl: "https://zyna-ai.web.app/smartlink",
-      playStoreUrl:
-          "https://play.google.com/store/apps/details?id=com.skyensolutions.zyna.ai.chat.edit.create",
-      appStoreUrl:
-          "https://apps.apple.com/us/app/zyna-ai-chat-edit-create/id6779270527",
-    ),
-    ProjectData(
-      title: StringConst.PORTFOLIO_1_TITLE,
-      category: "E-Commerce",
-      projectCoverUrl: ImagePath.PORTFOLIO_1,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: true,
-      playStoreUrl:
-          "https://play.google.com/store/apps/details?id=com.pgmartseller.pgmartseller&pcampaignid=web_share",
-      appStoreUrl:
-          "https://apps.apple.com/us/app/pgmart-seller-sell-online/id6744322265",
-    ),
-    ProjectData(
       title: StringConst.PORTFOLIO_2_TITLE,
-      category: "AI Story Generator | 20K+ downloads",
+      category: "AI storytelling",
       projectCoverUrl: ImagePath.PORTFOLIO_2,
-      width: 0.5,
-      mobileHeight: 0.3,
       isLive: true,
+      downloads: "20K+ downloads",
+      description:
+          "Turns photos into AI-generated stories in minutes across multiple art styles.",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=ai.story.generator.imagetostory.textostory&pcampaignid=web_share",
       appStoreUrl:
           "https://apps.apple.com/us/app/stora-ai-image-to-story/id6505105590",
     ),
     ProjectData(
-      title: StringConst.PORTFOLIO_3_TITLE,
-      category: "Productivity",
-      projectCoverUrl: ImagePath.PORTFOLIO_3,
-      // Using portfolio_01 as placeholder since portfolio_03 doesn't exist
-      width: 0.5,
-      mobileHeight: 0.3,
+      title: StringConst.PORTFOLIO_13_TITLE,
+      category: "AI for teachers",
+      projectCoverUrl: ImagePath.PORTFOLIO_13,
       isLive: true,
-      playStoreUrl: "",
-      // App not added yet
+      downloads: "15K+ downloads",
+      description:
+          "Teacher app with a 4-step workflow (Plan, Present, Assess, Teach). The AI assistant Ayla builds lesson plans, slides, and assessments in minutes.",
+      websiteUrl: "https://makemylesson.app",
+      websiteLabel: "Web app",
+      smartLinkUrl: "https://makemylesson.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.makemylesson.make_my_lesson",
       appStoreUrl:
-          "https://apps.apple.com/us/app/simple-habit-tracker-pro/id6743019181",
+          "https://apps.apple.com/us/app/make-my-lesson-one-tap-done/id6762620632",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_16_TITLE,
+      category: "AI assistant",
+      projectCoverUrl: ImagePath.PORTFOLIO_16,
+      isLive: true,
+      downloads: "600+ users",
+      description:
+          "All-in-one AI assistant with smart chat, multilingual voice-to-text messaging, and AI image editing. 500+ Android and 100+ iOS users.",
+      smartLinkUrl: "https://zyna-ai.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolutions.zyna.ai.chat.edit.create",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/zyna-ai-chat-edit-create/id6779270527",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_14_TITLE,
+      category: "AI education · new",
+      projectCoverUrl: ImagePath.PORTFOLIO_14,
+      isLive: true,
+      downloads: "380+ downloads",
+      description:
+          "Turns pasted text, a photo, a PDF, or a topic into a print-ready worksheet with an answer key. Built with Flutter and Supabase, with PDF and DOCX export.",
+      smartLinkUrl: "https://worksheeta-e7f0f.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensolution.worksheeta.worksheeta_app",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/worksheeta-ai-worksheet-maker/id6824430097",
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_4_TITLE,
-      category: "E-Commerce",
+      category: "E-commerce · customer app",
       projectCoverUrl: ImagePath.PORTFOLIO_4,
-      width: 0.5,
-      mobileHeight: 0.3,
       isLive: true,
+      description:
+          "One-tap ordering from local vendors, supermarkets, and restaurants, with cart, search, and live order tracking.",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.pgmart.pgmart&pcampaignid=web_share",
       appStoreUrl:
           "https://apps.apple.com/us/app/pgmart-ultimate-shopping/id6744250973",
     ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_1_TITLE,
+      category: "E-commerce · seller app",
+      projectCoverUrl: ImagePath.PORTFOLIO_1,
+      isLive: true,
+      description:
+          "Lets sellers manage products, orders, and store operations in one place, with real-time inventory and analytics.",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.pgmartseller.pgmartseller&pcampaignid=web_share",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/pgmart-seller-sell-online/id6744322265",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_3_TITLE,
+      category: "Productivity",
+      projectCoverUrl: ImagePath.PORTFOLIO_3,
+      isLive: true,
+      description:
+          "Track daily habits, routines, and counters with quick check-offs.",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/simple-habit-tracker-pro/id6743019181",
+    ),
   ];
 
-  // Offline / Non-Published Projects
+  // Apps in testing and other (unpublished) projects.
   static List<ProjectData> offlineProjects = [
     ProjectData(
       title: StringConst.PORTFOLIO_15_TITLE,
-      category: "AI Education | Internal testing",
+      category: "AI English test prep (PTE & IELTS)",
       projectCoverUrl: ImagePath.PORTFOLIO_15,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
+      status: "In internal testing",
+      description:
+          "English test-prep app with timed practice tasks, speech recording, and AI speaking and writing feedback. Built with Flutter, Firebase Cloud Functions, GPT-4o, and Deepgram.",
       websiteUrl: "https://linguatude.com",
     ),
     ProjectData(
-      title: StringConst.PORTFOLIO_5_TITLE,
-      category: "Islamic App",
+      title: StringConst.PORTFOLIO_5_TITLE.trim(),
+      category: "Islamic app",
       projectCoverUrl: ImagePath.PORTFOLIO_5,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
+      description:
+          "Flutter and Firebase app with prayer and Jamaat times for mosques, mosque search, favourites, and notifications when times change.",
       githubUrl:
           "https://github.com/Hamza3914Munir/Prayer-Jammat-Timings-User-App-",
     ),
     ProjectData(
+      title: StringConst.PORTFOLIO_10_TITLE,
+      category: "Health & medical",
+      projectCoverUrl: ImagePath.PORTFOLIO_10,
+      description:
+          "Blood donation app for posting blood requests by blood group and tracking request history.",
+      githubUrl: "https://github.com/Hamza3914Munir/Blood-Bridge",
+    ),
+    ProjectData(
+      title: StringConst.PORTFOLIO_9_TITLE,
+      category: "IoT app",
+      projectCoverUrl: ImagePath.PORTFOLIO_9,
+      description:
+          "Controls an air conditioner remotely through the Ventia IoT device. Built with Flutter, GetX, and an IoT SDK.",
+    ),
+    ProjectData(
       title: StringConst.PORTFOLIO_6_TITLE,
-      category: "IOT App Dashboard",
+      category: "IoT dashboard",
       projectCoverUrl: ImagePath.PORTFOLIO_6,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
+      description:
+          "Electric car dashboard built with GetX, with an animated car view, climate control, and a charging progress ring.",
       githubUrl:
           "https://github.com/Hamza3914Munir/Tesla-Charging-Car-Dashboard",
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_7_TITLE,
-      category: "AI Fintech App",
+      category: "Fintech",
       projectCoverUrl: ImagePath.PORTFOLIO_7,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
+      description:
+          "Expense tracker with a balance overview, categorised transactions, and spending charts.",
       githubUrl:
           "https://github.com/Hamza3914Munir/AI-Budget-Tracker-App/tree/master",
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_8_TITLE,
-      category: "Banking App",
+      category: "Banking",
       projectCoverUrl: ImagePath.PORTFOLIO_8,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
+      description: "Banking app UI with 15+ screens.",
       githubUrl:
           "https://github.com/Hamza3914Munir/Duesify-Banking-App/tree/master",
-    ),
-    ProjectData(
-      title: StringConst.PORTFOLIO_9_TITLE,
-      category: "Advance IOT App",
-      projectCoverUrl: ImagePath.PORTFOLIO_9,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
-    ),
-    ProjectData(
-      title: StringConst.PORTFOLIO_10_TITLE,
-      category: "Health & Medical App",
-      projectCoverUrl: ImagePath.PORTFOLIO_10,
-      width: 0.5,
-      mobileHeight: 0.3,
-      isLive: false,
-      githubUrl: "https://github.com/Hamza3914Munir/Blood-Bridge",
     ),
   ];
 
@@ -454,7 +573,7 @@ class Data {
 
   static List<WorkExperienceData> workExperienceData = [
     WorkExperienceData(
-      company: "Skyen Solutions, Saudi Arabia (Remote)",
+      company: "Skyen Solutions · Saudi Arabia (Remote)",
       position: "Mid-level Software Engineer",
       duration: "Sep 2025 – Present",
       icon: Icons.work,
@@ -462,13 +581,13 @@ class Data {
         "Shipped 5 Flutter apps on Play Store and App Store, end to end through release: Fast Proxy Guard VPN (65K+ downloads), Studiely (29K+), Make My Lesson (15K+), Zyna AI, and Worksheeta.",
         "Supported the marketing team from the app side with GA4 event tracking and SKAdNetwork (SKAN) setup for iOS ad attribution, and managed store listings on Google Play and the App Store.",
         "Brought Fast Proxy Guard VPN and Studiely to a 0% user-perceived crash rate on Android (Google Play vitals, Dec 2026) and fixed crash issues in Make My Lesson.",
-        "Cut ANR rates in VPN, Studiely, and Make My Lesson to 0–0.32%, below Google Play's 0.47% limit.",
+        "Cut ANR rates in VPN, Studiely, and Make My Lesson to 0–0.32%, below Google Play's 0.47% limit, using Dart isolates, memory leak fixes, error handling, and lazy-loaded ads.",
         "Monetized apps with 5 AdMob formats plus Google & Apple subscriptions, reaching a 93.9% ad match rate on the VPN app.",
         "Built AI assistants (Nyla, Ayla, Zyna) and AI speaking and writing scoring for Linguatude, now in internal testing.",
       ],
     ),
     WorkExperienceData(
-      company: "IIFA Tech, Lahore",
+      company: "IIFA Tech · Lahore (On-site)",
       position: "Software Engineer",
       duration: "Apr 2025 – Aug 2025",
       icon: Icons.work,
@@ -479,19 +598,18 @@ class Data {
       ],
     ),
     WorkExperienceData(
-      company: "IIFA Tech, Lahore",
+      company: "IIFA Tech · Lahore (On-site)",
       position: "Associate Flutter Developer",
-      duration: "Nov 2024 – April 2025",
+      duration: "Nov 2024 – Apr 2025",
       icon: Icons.work,
       responsibilities: [
         "Worked with a team of Flutter developers to build and maintain scalable apps using BLoC",
-        "Assisted in integrating hybrid features with React Native components",
         "Collaborated in refining the CI/CD workflow and reducing manual testing overhead",
         "Participated in code reviews and supported junior team members in debugging common issues",
       ],
     ),
     WorkExperienceData(
-      company: "Sivers.Co, Lahore",
+      company: "Sixer.co · Lahore (Part-time, Hybrid)",
       position: "Flutter Developer",
       duration: "Dec 2023 – Oct 2024",
       icon: Icons.phone_android,
@@ -502,7 +620,7 @@ class Data {
       ],
     ),
     WorkExperienceData(
-      company: "ZAM Studios",
+      company: "ZAM Studios · Remote",
       position: "Remote Flutter Intern Leader",
       duration: "Sep 2023 – Nov 2023",
       icon: Icons.group,
@@ -512,7 +630,7 @@ class Data {
       ],
     ),
     WorkExperienceData(
-      company: "IIFA Tech, Lahore",
+      company: "IIFA Tech · Lahore",
       position: "Flutter Developer Intern",
       duration: "Jul 2023 – Aug 2023",
       icon: Icons.school,
@@ -544,11 +662,6 @@ class Data {
       specialization: "D.G. Khan Board",
       icon: Icons.menu_book,
     ),
-    EducationData(
-      degree: "Mobile App Development with Flutter",
-      institution: "UMT Lahore",
-      duration: "2023",
-      icon: Icons.phone_android,
-    ),
+    // The UMT Flutter certificate is listed under Certificates.
   ];
 }

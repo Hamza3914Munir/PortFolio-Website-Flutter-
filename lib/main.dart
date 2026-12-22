@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:layout/layout.dart';
 import 'package:nimbus/presentation/routes/router.gr.dart';
 import 'package:nimbus/values/values.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 import 'app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Scroll-in animations react faster than the default 500 ms.
+  VisibilityDetectorController.instance.updateInterval =
+      const Duration(milliseconds: 100);
+  // The loading screen in web/index.html stays up while the fonts load.
+  await AppText.preload();
   runApp(Nimbus());
 }
 

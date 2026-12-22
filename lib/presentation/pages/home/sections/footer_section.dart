@@ -1,325 +1,351 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:nimbus/presentation/layout/adaptive.dart';
-import 'package:nimbus/presentation/widgets/buttons/nimbus_button.dart';
-import 'package:nimbus/presentation/widgets/buttons/nimbus_button_link.dart';
-import 'package:nimbus/presentation/widgets/content_area.dart';
-import 'package:nimbus/presentation/widgets/spaces.dart';
+import 'package:nimbus/presentation/widgets/ui/ui_kit.dart';
 import 'package:nimbus/utils/functions.dart';
 import 'package:nimbus/values/values.dart';
-import 'package:responsive_builder/responsive_builder.dart';
 
-List<FooterItem> footerItems = [
-  FooterItem(
-    title: StringConst.PHONE_ME + ":",
-    subtitle: StringConst.PHONE_NUMBER,
-    iconData: FeatherIcons.phone,
-  ),
-  FooterItem(
-    title: StringConst.MAIL_ME + ":",
-    subtitle: StringConst.DEV_EMAIL_2,
-    iconData: AppIcons.paperPlane,
-  ),
-  FooterItem(
-    title: StringConst.FOLLOW_ME_2 + ":",
-    subtitle: StringConst.BEHANCE_ID,
-    iconData: AppIcons.github,
-  ),
-];
+/// Contact panel and the page footer.
+class FooterSection extends StatelessWidget {
+  const FooterSection({
+    super.key,
+    required this.onHireMe,
+    required this.onBackToTop,
+  });
 
-class FooterSection extends StatefulWidget {
-  FooterSection({Key? key});
-  @override
-  _FooterSectionState createState() => _FooterSectionState();
-}
+  final VoidCallback onHireMe;
+  final VoidCallback onBackToTop;
 
-class _FooterSectionState extends State<FooterSection> {
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    TextStyle? footerTextStyle = textTheme.caption?.copyWith(
-      color: AppColors.primaryText2,
-      fontWeight: FontWeight.bold,
+    final mobile = context.isMobile;
+    return Column(
+      children: [
+        PageSection(
+          paddingTop: mobile ? 24 : 40,
+          paddingBottom: mobile ? 56 : 88,
+          child: Reveal(child: _ContactPanel(onHireMe: onHireMe)),
+        ),
+        _BottomBar(onBackToTop: onBackToTop),
+      ],
     );
-    double screenWidth = widthOfScreen(context) - (getSidePadding(context) * 2);
-    double screenHeight = heightOfScreen(context);
-    double contentAreaWidth = screenWidth;
-    double contentAreaHeight = responsiveSize(
-      context,
-      screenHeight,
-      screenHeight * 0.7,
-      md: screenHeight * 0.85,
-      sm: screenHeight * 0.85,
-    );
+  }
+}
 
-    return ContentArea(
-      padding: EdgeInsets.symmetric(horizontal: getSidePadding(context)),
-      child: Column(
-        children: [
-          ResponsiveBuilder(
-            builder: (context, sizingInformation) {
-              double screenWidth = sizingInformation.screenSize.width;
+class _ContactPanel extends StatelessWidget {
+  const _ContactPanel({required this.onHireMe});
 
-              if (screenWidth <= (RefinedBreakpoints().tabletNormal)) {
-                return _buildFooterSectionSm(
-                  width: contentAreaWidth,
-                  height: contentAreaHeight,
-                );
-              } else {
-                return _buildFooterSectionLg(
-                  width: contentAreaWidth,
-                  height: contentAreaHeight,
-                );
-              }
-            },
-          ),
-          SpaceH20(),
-           RichText(
-              text: TextSpan(
-                text: StringConst.RIGHTS_RESERVED + " ",
-                style: footerTextStyle,
-                children: [
-                  TextSpan(text: StringConst.DESIGNED_BY + " "),
-                ],
-              ),
-              textAlign: TextAlign.center,
+  final VoidCallback onHireMe;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = context.screenWidth;
+    final mobile = context.isMobile;
+    final wide = width >= 980;
+
+    final intro = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Eyebrow('Contact', light: true),
+        const SizedBox(height: 16),
+        Text(
+          StringConst.CONTACT_TITLE,
+          style: AppText.h2(mobile).copyWith(color: Colors.white),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          StringConst.CONTACT_DESC,
+          style: AppText.bodyLg(color: Colors.white.withValues(alpha: 0.82)),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            AppButton(
+              label: 'Email me',
+              icon: Icons.mail_outline_rounded,
+              kind: ButtonKind.light,
+              onPressed: () => openUrlLink(mailtoLink()),
             ),
-          SpaceH4(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Center(
-                  child: RichText(
-                    text: TextSpan(
-                      text: StringConst.BUILT_BY + " ",
-                      style: footerTextStyle,
-                      children: [
-                        TextSpan(
-                          text: StringConst.DAVID_COBBINA + ". ",
-                          style: footerTextStyle?.copyWith(
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.black,
-                          ),
-                        ),
-                      ],
-                    ),
+            AppButton(
+              label: 'More ways to reach me',
+              kind: ButtonKind.ghostLight,
+              trailingIcon: Icons.arrow_forward_rounded,
+              onPressed: onHireMe,
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final tiles = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ContactTile(
+          icon: Icons.mail_outline_rounded,
+          label: 'Email',
+          value: StringConst.DEV_EMAIL,
+          onTap: () => openUrlLink(mailtoLink()),
+          trailing: IconButton(
+            tooltip: 'Copy email address',
+            onPressed: () => copyToClipboard(
+              context,
+              StringConst.DEV_EMAIL,
+              message: 'Email address copied',
+            ),
+            icon: const Icon(Icons.copy_rounded, size: 18, color: Colors.white),
+          ),
+        ),
+        _ContactTile(
+          icon: AppIcons.whatsapp,
+          label: 'WhatsApp / Phone',
+          value: StringConst.PHONE_NUMBER,
+          onTap: () => openUrlLink(whatsAppLink()),
+        ),
+        _ContactTile(
+          icon: AppIcons.linkedin,
+          label: 'LinkedIn',
+          value: 'in/hamza-munir-4912ba273',
+          onTap: () => openUrlLink(StringConst.LINKED_IN_URL),
+        ),
+        _ContactTile(
+          icon: AppIcons.github,
+          label: 'GitHub',
+          value: StringConst.BEHANCE_ID,
+          onTap: () => openUrlLink(StringConst.GITHUB_URL),
+        ),
+      ],
+    );
+
+    return Container(
+      width: double.infinity,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(mobile ? 24 : 32),
+        gradient: const LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [AppColors.brandDark, AppColors.brand, AppColors.brandBright],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.brand.withValues(alpha: 0.28),
+            blurRadius: 48,
+            offset: const Offset(0, 24),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          // Decorative rings.
+          Positioned(
+            right: -120,
+            top: -120,
+            child: _Ring(size: 340),
+          ),
+          Positioned(
+            left: -90,
+            bottom: -140,
+            child: _Ring(size: 280),
+          ),
+          Padding(
+            padding: EdgeInsets.all(mobile ? 24 : (wide ? 56 : 40)),
+            child: wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(flex: 6, child: intro),
+                      const SizedBox(width: 48),
+                      Expanded(flex: 5, child: tiles),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [intro, const SizedBox(height: 32), tiles],
                   ),
-                ),
-              ),
-            ],
           ),
-          SpaceH4(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SpaceW4(),
-              Icon(
-                AppIcons.solidHeart,
-                color: AppColors.red,
-                size: Sizes.ICON_SIZE_12,
-              ),
-            ],
-          ),
-          SpaceH20(),
         ],
       ),
     );
   }
+}
 
-  List<Widget> _buildFooterItems(List<FooterItem> data,
-      {bool isHorizontal = false}) {
-    List<Widget> items = [];
+class _Ring extends StatelessWidget {
+  const _Ring({required this.size});
 
-    for (int index = 0; index < data.length; index++) {
-      items.add(
-        FooterItem(
-          title: data[index].title,
-          subtitle: data[index].subtitle,
-          iconData: data[index].iconData,
-        ),
-      );
-      if (index < data.length - 1) {
-        if (isHorizontal) {
-          items.add(Spacer(flex: 2));
-        } else {
-          items.add(SpaceH40());
-        }
-      }
-    }
-    return items;
-  }
+  final double size;
 
-  Widget _buildFooterSectionSm({
-    required double width,
-    required double height,
-  }) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    return ContentArea(
-      width: width,
-      backgroundColor: AppColors.black400,
-      borderRadius: const BorderRadius.all(
-        Radius.circular(Sizes.RADIUS_8),
-      ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(Sizes.RADIUS_8),
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              top: -(height * 0.1),
-              left: -(height * 0.15),
-              child: Image.asset(
-                ImagePath.BOX_COVER_GOLD,
-                // width: width * 0.6 ,
-                height: height * 0.5,
-                // fit: BoxFit.fill,
-              ),
-            ),
-            Positioned(
-              bottom: -(height * 0.1),
-              right: -(height * 0.1),
-              child: Image.asset(
-                ImagePath.BOX_COVER_BLACK,
-                height: height * 0.6,
-                fit: BoxFit.cover,
-              ),
-            ),
-            Center(
-              child: Column(
-                children: [
-                  SpaceH80(),
-                  Text(
-                    StringConst.LETS_TALK,
-                    textAlign: TextAlign.center,
-                    style:
-                        textTheme.headline4?.copyWith(color: AppColors.white),
-                  ),
-                  SpaceH60(),
-                  ..._buildFooterItems(footerItems),
-                  SpaceH60(),
-                  NimBusButtonLink(
-                    url: StringConst.HIRE_ME_FORM_URL,
-                    buttonTitle: StringConst.HIRE_ME,
-                    buttonColor: AppColors.primaryColor,
-                  ),
-                  SpaceH80(),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFooterSectionLg({
-    required double width,
-    required double height,
-  }) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    return ContentArea(
-      width: width,
-      height: height,
-      backgroundColor: AppColors.black400,
-      borderRadius: const BorderRadius.all(
-        Radius.circular(Sizes.RADIUS_8),
-      ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(Sizes.RADIUS_8),
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              top: -(height * 0.15),
-              left: -(height * 0.15),
-              child: Image.asset(
-                ImagePath.BOX_COVER_GOLD,
-                // width: width ,
-                height: height * 0.5,
-                // fit: BoxFit.fill,
-              ),
-            ),
-            Positioned(
-              top: -(height * 0.15),
-              right: -(height * 0.1),
-              // bottom: -25,
-              child: Image.asset(
-                ImagePath.BOX_COVER_BLACK,
-                height: height * 1.25,
-                fit: BoxFit.cover,
-              ),
-            ),
-            Column(
-              children: [
-                Spacer(flex: 2),
-                Text(
-                  StringConst.LETS_TALK,
-                  style: textTheme.headline3?.copyWith(color: AppColors.white),
-                ),
-                Spacer(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Spacer(flex: 3),
-                    ..._buildFooterItems(footerItems, isHorizontal: true),
-                    Spacer(flex: 3),
-                  ],
-                ),
-                Spacer(),
-                NimBusButtonLink(
-                  url: StringConst.EMAIL_URL,
-                  buttonTitle: StringConst.HIRE_ME,
-                  buttonColor: AppColors.primaryColor,
-                ),
-                Spacer(flex: 2),
-              ],
-            ),
-          ],
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.09),
+            width: 40,
+          ),
         ),
       ),
     );
   }
 }
 
-class FooterItem extends StatelessWidget {
-  FooterItem({
-    required this.iconData,
-    required this.title,
-    required this.subtitle,
+class _ContactTile extends StatefulWidget {
+  const _ContactTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.onTap,
+    this.trailing,
   });
 
-  final String title;
-  final String subtitle;
-  final IconData iconData;
+  final IconData icon;
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+  final Widget? trailing;
+
+  @override
+  State<_ContactTile> createState() => _ContactTileState();
+}
+
+class _ContactTileState extends State<_ContactTile> {
+  bool _hover = false;
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        Icon(
-          iconData,
-          color: AppColors.primaryColor,
-          size: Sizes.ICON_SIZE_36,
-        ),
-        SpaceH8(),
-        Text(
-          title,
-          style: textTheme.subtitle1?.copyWith(
-            color: AppColors.white,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: widget.onTap,
+          onHover: (value) => setState(() => _hover = value),
+          borderRadius: BorderRadius.circular(16),
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: _hover ? 0.18 : 0.1),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(widget.icon, size: 18, color: Colors.white),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.label,
+                        style: AppText.small(
+                          size: 12.5,
+                          color: Colors.white.withValues(alpha: 0.7),
+                          weight: FontWeight.w400,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      // Shrinks slightly on narrow phones instead of
+                      // cutting the address off.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          widget.value,
+                          maxLines: 1,
+                          style: AppText.label(color: Colors.white, size: 14.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                widget.trailing ??
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Icon(
+                        Icons.arrow_outward_rounded,
+                        size: 18,
+                        color: Colors.white.withValues(alpha: 0.8),
+                      ),
+                    ),
+              ],
+            ),
           ),
         ),
-        SpaceH8(),
-        Text(
-          subtitle,
-          style: textTheme.bodyText1?.copyWith(
-            color: AppColors.grey250,
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.onBackToTop});
+
+  final VoidCallback onBackToTop;
+
+  @override
+  Widget build(BuildContext context) {
+    final mobile = context.isMobile;
+    // Leave room under the last line for the floating WhatsApp and
+    // back-to-top buttons wherever they would cover it.
+    final reserveForButtons = context.screenWidth < 1360;
+    final copyright = Text(
+      '© ${DateTime.now().year} ${StringConst.FULL_NAME}. Built with Flutter.',
+      textAlign: mobile ? TextAlign.center : TextAlign.start,
+      style: AppText.small(weight: FontWeight.w400),
+    );
+    final socials = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final social in Data.socialLinks) ...[
+          IconCircleButton(
+            icon: social.icon,
+            tooltip: social.label,
+            size: 38,
+            onPressed: () => openUrlLink(social.url),
+          ),
+          const SizedBox(width: 8),
+        ],
+        TextButton.icon(
+          onPressed: onBackToTop,
+          icon: const Icon(Icons.arrow_upward_rounded, size: 16),
+          label: const Text('Back to top'),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.ink,
+            textStyle: AppText.label(size: 14),
           ),
         ),
       ],
+    );
+
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      padding: EdgeInsets.only(top: 22, bottom: reserveForButtons ? 92 : 22),
+      child: ContentWidth(
+        child: mobile
+            ? Column(
+                children: [socials, const SizedBox(height: 14), copyright],
+              )
+            : Row(children: [Expanded(child: copyright), socials]),
+      ),
     );
   }
 }

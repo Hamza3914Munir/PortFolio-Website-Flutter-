@@ -3,121 +3,62 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:nimbus/values/values.dart';
 
 class AppTheme {
-  static const _lightFillColor = Colors.black;
+  static ThemeData lightThemeData = _buildLightTheme();
 
-  static final Color _lightFocusColor = Colors.black.withOpacity(0.12);
+  static ThemeData _buildLightTheme() {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.brand,
+      brightness: Brightness.light,
+    ).copyWith(
+      primary: AppColors.brand,
+      onPrimary: Colors.white,
+      secondary: AppColors.brandDark,
+      onSecondary: Colors.white,
+      surface: Colors.white,
+      onSurface: AppColors.ink,
+    );
 
-  static ThemeData lightThemeData =
-      themeData(lightColorScheme, _lightFocusColor);
+    final fontFamily = GoogleFonts.plusJakartaSans().fontFamily;
 
-  static ThemeData themeData(ColorScheme colorScheme, Color focusColor) {
     return ThemeData(
+      useMaterial3: true,
       colorScheme: colorScheme,
-      textTheme: _textTheme,
-      iconTheme: const IconThemeData(color: AppColors.white),
-      canvasColor: colorScheme.surface,
-      scaffoldBackgroundColor: colorScheme.background,
+      fontFamily: fontFamily,
+      scaffoldBackgroundColor: Colors.white,
+      canvasColor: Colors.white,
       highlightColor: Colors.transparent,
-      visualDensity: VisualDensity.adaptivePlatformDensity,
-      focusColor: AppColors.primaryColor,
-      useMaterial3: false,
+      splashFactory: InkRipple.splashFactory,
+      visualDensity: VisualDensity.standard,
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: AppColors.brand,
+        selectionColor: AppColors.brand.withValues(alpha: 0.18),
+      ),
+      tooltipTheme: TooltipThemeData(
+        waitDuration: const Duration(milliseconds: 350),
+        decoration: BoxDecoration(
+          color: AppColors.ink,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        textStyle: AppText.small(color: Colors.white, size: 12.5),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.ink,
+        contentTextStyle: AppText.label(color: Colors.white, size: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        width: 360,
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
+      drawerTheme: const DrawerThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: AppColors.ink),
+      ),
     );
   }
-
-  static final ColorScheme lightColorScheme = ColorScheme.light(
-    brightness: Brightness.light,
-    primary: AppColors.primaryColor,
-    secondary: AppColors.primaryColor,
-    background: Colors.white,
-    surface: const Color(0xFFFAFBFB),
-    onBackground: AppColors.primaryColor,
-    onSurface: const Color(0xFF241E30),
-  ).copyWith(
-    onPrimary: _lightFillColor,
-    onSecondary: const Color(0xFF322942),
-    error: _lightFillColor,
-    onError: _lightFillColor,
-  );
-
-  // static const _superBold = FontWeight.w900;
-  static const _bold = FontWeight.w700;
-  // static const _semiBold = FontWeight.w600;
-  // static const _medium = FontWeight.w500;
-  static const _regular = FontWeight.w400;
-  static const _light = FontWeight.w300;
-
-  static final TextTheme _textTheme = TextTheme(
-    displayLarge: GoogleFonts.gloriaHallelujah(
-      fontSize: Sizes.TEXT_SIZE_96,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    displayMedium: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_60,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    displaySmall: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_48,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    headlineMedium: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_34,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    headlineSmall: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_24,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    titleLarge: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_20,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    titleMedium: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_18,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    titleSmall: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_14,
-      color: AppColors.black,
-      fontWeight: _bold,
-      fontStyle: FontStyle.normal,
-    ),
-    bodyLarge: GoogleFonts.lato(
-      fontSize: Sizes.TEXT_SIZE_16,
-      color: AppColors.primaryText2,
-      fontWeight: _regular,
-      fontStyle: FontStyle.normal,
-    ),
-    bodyMedium: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_14,
-      color: AppColors.black,
-      fontWeight: _light,
-      fontStyle: FontStyle.normal,
-    ),
-    labelLarge: GoogleFonts.lato(
-      fontSize: Sizes.TEXT_SIZE_16,
-      color: AppColors.black,
-      fontStyle: FontStyle.normal,
-      fontWeight: _regular,
-    ),
-    bodySmall: GoogleFonts.ibmPlexMono(
-      fontSize: Sizes.TEXT_SIZE_12,
-      color: AppColors.primaryText1,
-      fontWeight: _regular,
-      fontStyle: FontStyle.normal,
-    ),
-  );
 }

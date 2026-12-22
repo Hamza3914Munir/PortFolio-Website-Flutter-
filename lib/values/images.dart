@@ -27,26 +27,26 @@ class ImagePath {
 
   // Dev
   static const String DEV_ABOUT_ME = "$imageDir/dev_photo.webp";
-  static const String DEV_HEADER = "$imageDir/dev_photo.webp";
+  static const String DEV_HEADER = "$imageDir/dev_photo_blue.webp";
   static const String DEV_AWARD = "$imageDir/dev_award.png";
   static const String GHANA_FLAG = "$imageDir/ghana_flag.png";
 
 
-  // Portfolio Images
-  static const String PORTFOLIO_1 = "$imageDir/portfolio_04.jpg";
-  static const String PORTFOLIO_2 = "$imageDir/portfolio_02.jpg";
-  static const String PORTFOLIO_3 = "$imageDir/portfolio_03.jpg";
-  static const String PORTFOLIO_4 = "$imageDir/portfolio_01.jpg";
-  static const String PORTFOLIO_5 = "$imageDir/portfolio_05.jpg";
-  static const String PORTFOLIO_6 = "$imageDir/portfolio_06.jpg";
-  static const String PORTFOLIO_7 = "$imageDir/portfolio_07.jpg";
-  static const String PORTFOLIO_8 = "$imageDir/portfolio_08.jpg";
-  static const String PORTFOLIO_9 = "$imageDir/portfolio_09.jpg";
-  static const String PORTFOLIO_10 = "$imageDir/portfolio_10.jpg";
-  static const String PORTFOLIO_11 = "$imageDir/portfolio_vpn.jpg";
-  static const String PORTFOLIO_12 = "$imageDir/portfolio_studiely.jpg";
-  static const String PORTFOLIO_13 = "$imageDir/portfolio_makemylesson.jpg";
-  static const String PORTFOLIO_14 = "$imageDir/portfolio_worksheeta.jpg";
-  static const String PORTFOLIO_15 = "$imageDir/portfolio_linguatude.jpg";
-  static const String PORTFOLIO_16 = "$imageDir/portfolio_zyna.jpg";
+  // Portfolio images (16:9 WebP covers, made from the original JPGs)
+  static const String PORTFOLIO_1 = "$imageDir/projects/pgmart_seller.webp";
+  static const String PORTFOLIO_2 = "$imageDir/projects/stora.webp";
+  static const String PORTFOLIO_3 = "$imageDir/projects/habit_tracker.webp";
+  static const String PORTFOLIO_4 = "$imageDir/projects/pgmart.webp";
+  static const String PORTFOLIO_5 = "$imageDir/projects/prayer_times.webp";
+  static const String PORTFOLIO_6 = "$imageDir/projects/tesla_dashboard.webp";
+  static const String PORTFOLIO_7 = "$imageDir/projects/budget_tracker.webp";
+  static const String PORTFOLIO_8 = "$imageDir/projects/duesify.webp";
+  static const String PORTFOLIO_9 = "$imageDir/projects/ventia.webp";
+  static const String PORTFOLIO_10 = "$imageDir/projects/bloodbridge.webp";
+  static const String PORTFOLIO_11 = "$imageDir/projects/vpn.webp";
+  static const String PORTFOLIO_12 = "$imageDir/projects/studiely.webp";
+  static const String PORTFOLIO_13 = "$imageDir/projects/makemylesson.webp";
+  static const String PORTFOLIO_14 = "$imageDir/projects/worksheeta.webp";
+  static const String PORTFOLIO_15 = "$imageDir/projects/linguatude.webp";
+  static const String PORTFOLIO_16 = "$imageDir/projects/zyna.webp";
 }

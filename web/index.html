@@ -1,38 +1,136 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    The base href is replaced by the value of `--base-href` given to
+    `flutter build`. It must start and end with a slash.
   -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Hamza Munir - Flutter Developer. Android and iOS apps with 130K+ combined downloads.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Hamza Munir | Flutter Developer</title>
+  <meta name="description" content="Hamza Munir, Flutter developer with 2.5+ years of experience. 8 apps published on Google Play and the App Store with 130K+ combined downloads.">
+  <meta name="author" content="Hamza Munir">
+  <meta name="theme-color" content="#0056B3">
+  <link rel="canonical" href="https://portfolip-website.web.app/">
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X, Facebook) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Hamza Munir">
+  <meta property="og:title" content="Hamza Munir | Flutter Developer">
+  <meta property="og:description" content="Flutter developer with 2.5+ years of experience. 8 apps published on Google Play and the App Store with 130K+ combined downloads.">
+  <meta property="og:url" content="https://portfolip-website.web.app/">
+  <meta property="og:image" content="https://portfolip-website.web.app/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamza Munir, Flutter Developer: 2.5+ years, 8 published apps, 130K+ downloads">
+  <meta property="profile:first_name" content="Hamza">
+  <meta property="profile:last_name" content="Munir">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hamza Munir | Flutter Developer">
+  <meta name="twitter:description" content="Flutter developer with 2.5+ years of experience. 8 apps published on Google Play and the App Store with 130K+ combined downloads.">
+  <meta name="twitter:image" content="https://portfolip-website.web.app/og-image.png">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hamza Munir",
+    "jobTitle": "Flutter Developer",
+    "url": "https://portfolip-website.web.app/",
+    "image": "https://portfolip-website.web.app/og-image.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lahore",
+      "addressCountry": "PK"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Management and Technology, Lahore"
+    },
+    "knowsAbout": ["Flutter", "Dart", "Android", "iOS", "Firebase", "Supabase", "AI integration"],
+    "sameAs": [
+      "https://www.linkedin.com/in/hamza-munir-4912ba273/",
+      "https://github.com/Hamza3914Munir",
+      "https://www.youtube.com/@aiwithflutter"
+    ]
+  }
+  </script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hamza Munir">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Hamza Munir | Flutter Developer</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+
+  <!-- Start fetching the photo and fonts while the app code downloads -->
+  <link rel="prefetch" href="assets/assets/images/dev_photo_blue.webp">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #ffffff; }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #F1F6FF 0%, #FFFFFF 70%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash.hidden { opacity: 0; visibility: hidden; }
+    #splash .mark {
+      width: 72px; height: 72px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 26px; font-weight: 800; letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #1E78E6, #004085);
+      box-shadow: 0 16px 36px rgba(0, 86, 179, 0.28);
+    }
+    #splash h1 { margin: 22px 0 6px; font-size: 24px; font-weight: 800; color: #0B1B33; letter-spacing: -0.4px; }
+    #splash p { margin: 0 0 26px; font-size: 15px; color: #475569; }
+    #splash .bar { width: 180px; height: 4px; border-radius: 4px; background: #E7F0FF; overflow: hidden; }
+    #splash .bar::after {
+      content: ""; display: block; width: 40%; height: 100%; border-radius: 4px; background: #0056B3;
+      animation: splash-load 1.1s ease-in-out infinite;
+    }
+    @keyframes splash-load { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+    @media (prefers-reduced-motion: reduce) { #splash .bar::after { animation: none; width: 100%; } }
+  </style>
 </head>
 <body>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="mark" aria-hidden="true">HM</div>
+    <h1>Hamza Munir</h1>
+    <p>Flutter Developer · Android &amp; iOS</p>
+    <div class="bar" aria-label="Loading"></div>
+  </div>
+
+  <noscript>
+    <h1>Hamza Munir, Flutter Developer</h1>
+    <p>Flutter developer with 2.5+ years of experience. 8 apps published on Google Play and the App Store with 130K+ combined downloads.</p>
+    <p><a href="HAMZA_MUNIR_CV.pdf">Download my CV</a> ·
+       <a href="https://www.linkedin.com/in/hamza-munir-4912ba273/">LinkedIn</a> ·
+       <a href="https://github.com/Hamza3914Munir">GitHub</a></p>
+    <p>Please turn on JavaScript to see the full portfolio.</p>
+  </noscript>
+
+  <script>
+    // Hide the loading screen once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('hidden');
+      setTimeout(function () { splash.remove(); }, 600);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

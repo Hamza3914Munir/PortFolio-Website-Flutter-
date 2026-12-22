@@ -1,88 +1,58 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:nimbus/utils/functions.dart';
 import 'package:nimbus/values/values.dart';
 
-class FloatingWhatsAppButton extends StatelessWidget {
-  final String phoneNumber;
-  final String message;
+/// Round WhatsApp button that opens a chat with a ready-made message.
+/// Works on phones (WhatsApp app) and desktops (WhatsApp Web).
+class FloatingWhatsAppButton extends StatefulWidget {
+  const FloatingWhatsAppButton({super.key});
 
-  const FloatingWhatsAppButton({
-    Key? key,
-    required this.phoneNumber,
-    required this.message,
-  }) : super(key: key);
+  @override
+  State<FloatingWhatsAppButton> createState() => _FloatingWhatsAppButtonState();
+}
 
-  Future<void> _launchWhatsApp() async {
-    try {
-      // Remove any special characters from phone number except + and digits
-      String cleanPhone = phoneNumber.replaceAll(RegExp(r'[^\d+]'), '');
-
-      // Ensure phone number starts with country code (+ sign)
-      if (!cleanPhone. startsWith('+')) {
-        cleanPhone = '+$cleanPhone';
-      }
-
-      String encodedMessage = Uri.encodeComponent(message);
-
-      // Unified URL that works across all platforms (mobile, desktop, web)
-      final String whatsappUrl = "https://wa.me/$cleanPhone?text=$encodedMessage";
-
-      // Convert to Uri for proper handling
-      final Uri url = Uri.parse(whatsappUrl);
-
-      // Check if the URL can be launched
-      if (await canLaunchUrl(url)) {
-        // Launch with mode that works on all platforms
-        await launchUrl(
-          url,
-          mode: LaunchMode.externalApplication, // Opens in WhatsApp app or web
-        );
-      } else {
-        // Fallback: Try without mode parameter
-        if (await canLaunchUrl(url)) {
-          await launchUrl(url);
-        } else {
-          throw 'Could not launch WhatsApp';
-        }
-      }
-    } catch (e) {
-      print('Error launching WhatsApp: $e');
-      _showErrorDialog('Unable to open WhatsApp.  Please try again.');
-    }
-  }
-
-  void _showErrorDialog(String message) {
-    // Show error message to user (you can customize this)
-    print(message);
-  }
+class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton> {
+  bool _hover = false;
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      bottom: 90,
-      right: 15,
-      child: Container(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+    return Tooltip(
+      message: 'Chat on WhatsApp',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: Semantics(
+          button: true,
+          label: 'Chat on WhatsApp',
+          child: GestureDetector(
+            onTap: () => openUrlLink(whatsAppLink()),
+            child: AnimatedScale(
+              scale: _hover ? 1.08 : 1,
+              duration: const Duration(milliseconds: 160),
+              child: Container(
+                width: 56,
+                height: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.whatsapp,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.whatsapp.withValues(alpha: 0.4),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  AppIcons.whatsapp,
+                  color: Colors.white,
+                  size: 28,
+                ),
+              ),
             ),
-          ],
-        ),
-        child: FloatingActionButton(
-          onPressed: _launchWhatsApp,
-          backgroundColor: const Color(0xFF25D366), // WhatsApp green color
-          child: Icon(
-            AppIcons.whatsapp,
-            color: Colors. white,
-            size: 28,
           ),
-          heroTag: 'whatsapp_fab',
-          tooltip: 'Chat on WhatsApp',
         ),
       ),
     );
