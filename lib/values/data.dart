@@ -407,7 +407,7 @@ class Data {
       description:
           "PTE and IELTS prep app with a placement test, a daily study plan, AI-scored speaking and writing, and timed mock tests. Built with Flutter, Firebase Cloud Functions, OpenAI, and Deepgram.",
       websiteUrl: "https://linguatude.com",
-      smartLinkUrl: "https://linguatude.com/smartlink",
+      smartLinkUrl: "https://linguatude-7f28f.web.app/smartlink",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.skyensystems.linguatude",
       appStoreUrl:
