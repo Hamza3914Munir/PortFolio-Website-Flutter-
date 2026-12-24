@@ -28,11 +28,11 @@ class StringConst {
   static const String HERO_LEAD =
       "I build fast, stable Flutter apps for Android and iOS.";
   static const String HERO_SUMMARY =
-      "2.5+ years shipping production apps. 8 apps published on Google Play and the App Store with 130K+ combined downloads, including a VPN app with 65K+ downloads.";
+      "2.5+ years shipping production apps. 9 apps published on Google Play and the App Store with 130K+ combined downloads, including a VPN app with 65K+ downloads.";
   static const String LOCATION = "Lahore, Pakistan · Remote";
   static const String ABOUT_TITLE = "From idea to app store, end to end";
   static const String ABOUT_P1 =
-      "I'm a Flutter developer with 2.5+ years of experience building and shipping production apps for Android and iOS. As a Mid-level Software Engineer at Skyen Solutions, I've shipped five apps end to end, from architecture and UI to store release.";
+      "I'm a Flutter developer with 2.5+ years of experience building and shipping production apps for Android and iOS. As a Mid-level Software Engineer at Skyen Solutions, I've shipped six apps end to end, from architecture and UI to store release.";
   static const String ABOUT_P2 =
       "I focus on AI-powered features, app stability (crash and ANR fixes), and monetization with ads and subscriptions, built on clean architecture with BLoC, Riverpod, GetX, and Provider. I also teach Flutter and AI on my YouTube channel, @aiwithflutter.";
   static const String WHAT_I_DO = "What I do";
@@ -44,7 +44,7 @@ class StringConst {
       "Live on Google Play and the App Store, with 130K+ combined downloads. Tap a store button to try any of them.";
   static const String MORE_PROJECTS_TITLE = "More projects";
   static const String MORE_PROJECTS_DESC =
-      "Apps in testing, open-source work, and earlier client projects.";
+      "Open-source work and earlier client projects.";
   static const String EXPERIENCE_TITLE = "Where I've worked";
   static const String EXPERIENCE_DESC =
       "From internships to a mid-level role, building and shipping Flutter apps for real users.";
@@ -175,7 +175,7 @@ class StringConst {
   static const String PORTFOLIO_12_TITLE = "Studiely: Your Daily Study App";
   static const String PORTFOLIO_13_TITLE = "Make My Lesson";
   static const String PORTFOLIO_14_TITLE = "Worksheeta: AI Worksheet Maker";
-  static const String PORTFOLIO_15_TITLE = "Linguatude: AI PTE & IELTS Prep";
+  static const String PORTFOLIO_15_TITLE = "Linguatude: PTE & IELTS Prep";
   static const String PORTFOLIO_16_TITLE = "Zyna AI: Chat, Edit, Create";
 
   //Certificates & Achievements Section

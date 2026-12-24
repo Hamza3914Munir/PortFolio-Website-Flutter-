@@ -155,8 +155,11 @@ class _Cover extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.download_rounded,
+                    Icon(
+                      // A new app shows its launch date instead of a count.
+                      project.downloads!.startsWith('Launched')
+                          ? Icons.rocket_launch_rounded
+                          : Icons.download_rounded,
                       size: 14,
                       color: AppColors.brand,
                     ),

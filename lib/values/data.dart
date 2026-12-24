@@ -98,7 +98,7 @@ class Data {
     ), //not being used
   ];
   // Key numbers under the hero. Downloads match the CV; the user confirmed
-  // 25+ clients and 30+ projects (2026-12-20). "8 apps" is in the hero.
+  // 25+ clients and 30+ projects (2026-12-20). "9 apps" is in the hero.
   static List<StatItemData> statItemsData = [
     StatItemData(value: 2.5, decimals: 1, subtitle: "Years of experience"),
     StatItemData(value: 130, suffix: "K+", subtitle: "Combined downloads"),
@@ -388,7 +388,7 @@ class Data {
       category: "AI education · new",
       projectCoverUrl: ImagePath.PORTFOLIO_14,
       isLive: true,
-      downloads: "380+ downloads",
+      downloads: "600+ downloads",
       description:
           "Turns pasted text, a photo, a PDF, or a topic into a print-ready worksheet with an answer key. Built with Flutter and Supabase, with PDF and DOCX export.",
       smartLinkUrl: "https://worksheeta-e7f0f.web.app/smartlink",
@@ -396,6 +396,22 @@ class Data {
           "https://play.google.com/store/apps/details?id=com.skyensolution.worksheeta.worksheeta_app",
       appStoreUrl:
           "https://apps.apple.com/us/app/worksheeta-ai-worksheet-maker/id6824430097",
+    ),
+    // Launched on both stores on 22 Dec 2026.
+    ProjectData(
+      title: StringConst.PORTFOLIO_15_TITLE,
+      category: "AI English test prep · new",
+      projectCoverUrl: ImagePath.PORTFOLIO_15,
+      isLive: true,
+      downloads: "Launched Dec 2026",
+      description:
+          "PTE and IELTS prep app with a placement test, a daily study plan, AI-scored speaking and writing, and timed mock tests. Built with Flutter, Firebase Cloud Functions, OpenAI, and Deepgram.",
+      websiteUrl: "https://linguatude.com",
+      smartLinkUrl: "https://linguatude-7f28f.web.app/smartlink",
+      playStoreUrl:
+          "https://play.google.com/store/apps/details?id=com.skyensystems.linguatude",
+      appStoreUrl:
+          "https://apps.apple.com/us/app/linguatude-pte-ielts-prep/id6839592785",
     ),
     ProjectData(
       title: StringConst.PORTFOLIO_4_TITLE,
@@ -433,17 +449,9 @@ class Data {
     ),
   ];
 
-  // Apps in testing and other (unpublished) projects.
+  // Apps in testing (shown with a status) and other (unpublished) projects.
+  // Linguatude moved to liveProjects when it launched (Dec 2026).
   static List<ProjectData> offlineProjects = [
-    ProjectData(
-      title: StringConst.PORTFOLIO_15_TITLE,
-      category: "AI English test prep (PTE & IELTS)",
-      projectCoverUrl: ImagePath.PORTFOLIO_15,
-      status: "In internal testing",
-      description:
-          "English test-prep app with timed practice tasks, speech recording, and AI speaking and writing feedback. Built with Flutter, Firebase Cloud Functions, GPT-4o, and Deepgram.",
-      websiteUrl: "https://linguatude.com",
-    ),
     ProjectData(
       title: StringConst.PORTFOLIO_5_TITLE.trim(),
       category: "Islamic app",
@@ -578,12 +586,12 @@ class Data {
       duration: "Sep 2025 – Present",
       icon: Icons.work,
       responsibilities: [
-        "Shipped 5 Flutter apps on Play Store and App Store, end to end through release: Fast Proxy Guard VPN (65K+ downloads), Studiely (29K+), Make My Lesson (15K+), Zyna AI, and Worksheeta.",
+        "Shipped 6 Flutter apps on Play Store and App Store, end to end through release: Fast Proxy Guard VPN (65K+ downloads), Studiely (29K+), Make My Lesson (15K+), Zyna AI, Worksheeta, and Linguatude.",
         "Supported the marketing team from the app side with GA4 event tracking and SKAdNetwork (SKAN) setup for iOS ad attribution, and managed store listings on Google Play and the App Store.",
         "Brought Fast Proxy Guard VPN and Studiely to a 0% user-perceived crash rate on Android (Google Play vitals, Dec 2026) and fixed crash issues in Make My Lesson.",
         "Cut ANR rates in VPN, Studiely, and Make My Lesson to 0–0.32%, below Google Play's 0.47% limit, using Dart isolates, memory leak fixes, error handling, and lazy-loaded ads.",
         "Monetized apps with 5 AdMob formats plus Google & Apple subscriptions, reaching a 93.9% ad match rate on the VPN app.",
-        "Built AI assistants (Nyla, Ayla, Zyna) and AI speaking and writing scoring for Linguatude, now in internal testing.",
+        "Built AI assistants (Nyla, Ayla, Zyna) and AI speaking and writing scoring for Linguatude, a PTE and IELTS prep app launched on both stores in Dec 2026.",
       ],
     ),
     WorkExperienceData(

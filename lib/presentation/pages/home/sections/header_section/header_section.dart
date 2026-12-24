@@ -282,7 +282,7 @@ class _HeroVisual extends StatelessWidget {
             bottom: height * (roomy ? 0.13 : 0.04),
             child: _FloatingStat(
               icon: Icons.storefront_rounded,
-              value: '8 apps',
+              value: '9 apps',
               label: 'on Google Play & App Store',
               compact: size < 360,
             ),
