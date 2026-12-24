@@ -100,7 +100,7 @@ class Data {
   // Key numbers under the hero. Downloads match the CV; the user confirmed
   // 25+ clients and 30+ projects (2026-12-20). "9 apps" is in the hero.
   static List<StatItemData> statItemsData = [
-    StatItemData(value: 2.5, decimals: 1, subtitle: "Years of experience"),
+    StatItemData(value: 3, subtitle: "Years of experience"),
     StatItemData(value: 130, suffix: "K+", subtitle: "Combined downloads"),
     StatItemData(value: 25, subtitle: "Clients worldwide"),
     StatItemData(value: 30, subtitle: "Projects completed"),

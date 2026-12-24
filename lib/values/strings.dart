@@ -28,11 +28,11 @@ class StringConst {
   static const String HERO_LEAD =
       "I build fast, stable Flutter apps for Android and iOS.";
   static const String HERO_SUMMARY =
-      "2.5+ years shipping production apps. 9 apps published on Google Play and the App Store with 130K+ combined downloads, including a VPN app with 65K+ downloads.";
+      "3+ years shipping production apps. 9 apps published on Google Play and the App Store with 130K+ combined downloads, including a VPN app with 65K+ downloads.";
   static const String LOCATION = "Lahore, Pakistan · Remote";
   static const String ABOUT_TITLE = "From idea to app store, end to end";
   static const String ABOUT_P1 =
-      "I'm a Flutter developer with 2.5+ years of experience building and shipping production apps for Android and iOS. As a Mid-level Software Engineer at Skyen Solutions, I've shipped six apps end to end, from architecture and UI to store release.";
+      "I'm a Flutter developer with 3+ years of experience building and shipping production apps for Android and iOS. As a Mid-level Software Engineer at Skyen Solutions, I've shipped six apps end to end, from architecture and UI to store release.";
   static const String ABOUT_P2 =
       "I focus on AI-powered features, app stability (crash and ANR fixes), and monetization with ads and subscriptions, built on clean architecture with BLoC, Riverpod, GetX, and Provider. I also teach Flutter and AI on my YouTube channel, @aiwithflutter.";
   static const String WHAT_I_DO = "What I do";
@@ -61,7 +61,7 @@ class StringConst {
   static const String INTRO_MOBILE = "Hi! I'm\nHamza Munir";
   static const String POSITION = "Flutter Developer";
   static const String ABOUT_DEV =
-      "Flutter Developer with 2.5+ years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
+      "Flutter Developer with 3+ years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
   static const String DOWNLOAD_CV = "Download CV";
   static const String EMAIL = "Email";
   static const String DEV_EMAIL_2 = "hamzamunir3914@gmail.com";
@@ -87,7 +87,7 @@ class StringConst {
   static const String THERE = "There!";
   static const String ABOUT_ME = "about me";
   static const String ABOUT_ME_DESC =
-      "Flutter Developer with 2.5+ years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
+      "Flutter Developer with 3+ years of experience shipping production apps for Android and iOS, with 130K+ combined downloads on Play Store and App Store. Strong in AI-powered products, app stability (crash and ANR fixes), ad and subscription monetization, clean architecture, and state management with BLoC, GetX, Provider, and Riverpod.";
   static const String CREATIVE_DESIGN = "Need Creative Design?";
   static const String HELP = "I can Help You!";
   static const String FOLLOW_ME_1 = "You can also follow me here:";
@@ -140,7 +140,7 @@ class StringConst {
   static const String HAPPY_CLIENTS = "Clients Worldwide";
   static const String HAPPY_CLIENTS_NUM = "25";
   static const String YEARS_OF_EXPERIENCE = "Years of Experience";
-  static const String YEARS_OF_EXPERIENCE_NUM = "2.5+";
+  static const String YEARS_OF_EXPERIENCE_NUM = "3+";
   static const String INCREDIBLE_PROJECTS = "Projects Completed";
   static const String INCREDIBLE_PROJECTS_NUM = "30+";
   static const String AWARD_WINNING = "Certificates";
